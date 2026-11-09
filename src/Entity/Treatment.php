@@ -15,7 +15,7 @@ class Treatment
     private ?int $id = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
-    private ?\DateTimeImmutable $start_date = null;
+    private ?\DateTimeImmutable $startDate = null;
 
     #[ORM\Column(length: 255)]
     private ?string $medication = null;
@@ -37,12 +37,12 @@ class Treatment
 
     public function getStartDate(): ?\DateTimeImmutable
     {
-        return $this->start_date;
+        return $this->startDate;
     }
 
-    public function setStartDate(\DateTimeImmutable $start_date): static
+    public function setStartDate(\DateTimeImmutable $startDate): static
     {
-        $this->start_date = $start_date;
+        $this->startDate = $startDate;
 
         return $this;
     }
