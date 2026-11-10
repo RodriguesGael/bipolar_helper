@@ -1,0 +1,53 @@
+{# Pour gérer les liens actifs grace a l'attribut route #}
+{% set route = app.request.attributes.get('_route') %} 
+
+{% extends 'base.html.twig' %}
+{% block body %}
+    <div class="d-flex h-100">
+        {# Sidebar #}
+        <div class="d-none d-lg-flex flex-column flex-shrink-0 p-3 bg-light" style="width: 280px;">
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item">
+                    <a
+                        href="{{ path('panel_mood') }}"
+                        class="nav-link {{ route == 'panel_mood' ? 'active' : 'link-dark' }}"
+                        {{ route == 'panel_mood' ? 'aria-current="page"' }}
+                    >Calendrier d'humeur</a>
+                </li>
+                <li>
+                    <a
+                        href="{{ path('panel_statistics') }}"
+                        class="nav-link {{ route == 'panel_statistics' ? 'active' : 'link-dark' }}"
+                        {{ route == 'panel_statistics' ? 'aria-current="page"' }}
+                    >Statistiques</a>
+                </li>
+                <li><a
+                        href="{{ path('panel_health') }}"
+                        class="nav-link {{ route == 'panel_health' ? 'active' : 'link-dark' }}"
+                        {{ route == 'panel_health' ? 'aria-current="page"' }}
+                    >Informations de santé</a>
+                </li>
+                <li>
+                    <a
+                        href="{{ path('panel_appointment') }}"
+                        class="nav-link {{ route == 'panel_appointment' ? 'active' : 'link-dark' }}"
+                        {{ route == 'panel_appointment' ? 'aria-current="page"' }}
+                    >Rendez-vous</a>
+                </li>
+                <li>
+                    <a
+                        href="{{ path('panel_parameter') }}"
+                        class="nav-link {{ route == 'panel_parameter' ? 'active' : 'link-dark' }}"
+                        {{ route == 'panel_parameter' ? 'aria-current="page"' }}
+                    >Paramètres du profil</a>
+                </li>
+            </ul>
+        </div>
+        {# Contenue panneau #}
+        <div class="flex-grow-1">
+            <nav class="navbar bg-body-tertiary">
+                {% block panelNav %}{% endblock %}
+            </nav>
+            {% block panelContent %} {% endblock %}
+        </div>
+{% endblock %}
