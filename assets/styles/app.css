@@ -1,0 +1,56 @@
+/* Empêche les cases de dépasser ou de s'élargir */
+.calendar-cell {
+    flex: 0 0 calc(100% / 7);
+}
+
+.mood1 {
+    background-color: #E85C50;
+}
+
+.mood2 {
+    background-color: #EC7A45;
+}
+
+.mood3 {
+    background-color: #F0983F;
+}
+
+.mood4 {
+    background-color: #F2B33C;
+}
+
+.mood5 {
+    background-color: #F0CC3A;
+}
+
+.mood6 {
+    background-color: #D4CF3A;
+}
+
+.mood7 {
+    background-color: #ADC940;
+}
+
+.mood8 {
+    background-color: #8BC34A;
+}
+
+.mood9 {
+    background-color: #5BB553;
+}
+
+.mood10 {
+    background-color: #33A05A;
+}
+/* mood : 1 a 10
+#E85C50
+#EC7A45
+#F0983F
+#F2B33C
+#F0CC3A
+#D4CF3A
+#ADC940
+#8BC34A
+#5BB553
+#33A05A
+*/

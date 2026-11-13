@@ -44,10 +44,12 @@
             </ul>
         </div>
         {# Contenue panneau #}
-        <div class="flex-grow-1">
+        <div class="flex-grow-1">{# flex grow pour que la nav et le pannel prennent toutes leurs places #}
+            {# nav Pannel #}
             <nav class="navbar bg-body-tertiary">
                 {% block panelNav %}{% endblock %}
             </nav>
+
             {% block panelContent %} {% endblock %}
         </div>
 {% endblock %}
