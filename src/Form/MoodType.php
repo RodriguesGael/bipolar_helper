@@ -3,9 +3,10 @@
 namespace App\Form;
 
 use App\Entity\Mood;
-use App\Entity\Patient;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\RangeType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -15,18 +16,29 @@ class MoodType extends AbstractType
     {
         $builder
             ->add('day', null, [
+                'label' => 'Jour Sélectionner',
                 'widget' => 'single_text',
                 'attr' => [
                     'readonly' => true,
                     'class' => 'bg-body-secondary'
                 ],
             ])
-            ->add('value')
-            ->add('comment')
-            /* ->add('patient', EntityType::class, [
-                'class' => Patient::class,
-                'choice_label' => 'id',
-            ]) */
+            ->add('value', RangeType::class, [
+                'label' => 'Valeur humeur (1 à 10)',
+                'attr' => [
+                    'class' => 'form-range',
+                    'min' => '1',
+                    'max' => '10',
+                    'data-action' => 'input->calendar#showValue',
+                ],
+            ])
+            ->add('comment', TextareaType::class, [
+                'label' => 'Commentaire (150 caractères maximum)',
+                'attr' => [
+                    'class' => 'mood-comment',
+                    'maxlength'=>150,
+                ]
+            ])
         ;
     }
 

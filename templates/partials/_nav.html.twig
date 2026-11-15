@@ -24,8 +24,13 @@
                     </div>
                     <div class="offcanvas-body d-flex flex-column flex-lg-row justify-content-lg-end  justify-content-between gap-3">
                         <div class="d-flex flex-column flex-lg-row gap-3">
-                            <a href="{{ path('login') }}" class="btn btn-info">Connexion</a>
-                            <a href="{{ path('register_patient') }}" class="btn btn-info">Inscription</a>
+                            {% if app.user %}
+                                <a href="{{ path('panel_home') }}" class="btn btn-info">Panel</a>
+                                <a href="{{ path('logout') }}" class="btn btn-danger">logout</a>
+                            {% else %}
+                                <a href="{{ path('login') }}" class="btn btn-info">Connexion</a>
+                                <a href="{{ path('register_patient') }}" class="btn btn-info">Inscription</a>
+                            {% endif %}
                         </div>
                         <div class="d-flex flex-column flex-lg-row gap-3">
                             <a href="/contact" class="btn btn-info d-lg-none">Contacts</a>

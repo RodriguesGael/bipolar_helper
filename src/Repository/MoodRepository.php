@@ -29,6 +29,17 @@ class MoodRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function findOneByPatientAndDate(Patient $patient, DateTimeImmutable $askedDate)
+    {
+        return $this->createQueryBuilder('m')
+            ->andWhere('m.patient = :patient')
+            ->andWhere('m.day = :askedDate')
+            ->setParameter('patient', $patient)
+            ->setParameter('askedDate', $askedDate)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
     //    /**
     //     * @return Mood[] Returns an array of Mood objects
     //     */

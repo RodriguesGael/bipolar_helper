@@ -3,7 +3,6 @@
 namespace App\Controller\Panel;
 
 use App\Entity\Mood;
-use App\Entity\Patient;
 use App\Form\MoodType;
 use App\Repository\MoodRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -11,20 +10,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-
-/* Controller
-Le mois et l'année demandés, avec le mois en cours par défaut.
-La date du 1er du mois, en DateTimeImmutable.
-Le nombre de jours du mois (format t).
-Le jour de la semaine du 1er (format N), pour savoir combien de cases vides mettre avant.
-Le tableau des jours (de 1 à n), initialisé à null.
-Les moods récupérés, placés à la case de leur jour.
-Le mois précédent et le mois suivant, pour les flèches.
-L'envoi à la vue : le tableau des jours, le nombre de cases vides, le mois et l'année affichés, et les liens précédent / suivant.
-
-Route
-Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month}), facultatifs. #}
- */
 
 #[Route('/panel')]
 final class MoodController extends AbstractController
@@ -34,6 +19,7 @@ final class MoodController extends AbstractController
     {
         //Donnée pour la vue 
         $actualDate = new \DateTimeImmutable();
+        //Assignation du mois/année par défaut a aujourdhui si slug vide
         if ($year === null) {
             $year = $actualDate->format('Y');
         }
@@ -50,6 +36,16 @@ final class MoodController extends AbstractController
             $day = (int) $mood->getDay()->format('j');
             $moodsByDay[$day] = $mood;
         }
+        /* 
+        moodsByDay :  [
+        1 => App\Entity\Mood
+            -id: 1
+            -day: DateTimeImmutable 
+            -value: 2
+            -comment: "test"
+            -patient: App\Entity\Patient 
+            ]
+        */
         $emptyCells = (int) $askedDate->format('N') - 1;
         $daysInMonth = (int) $askedDate->format('t');
 
@@ -58,16 +54,22 @@ final class MoodController extends AbstractController
         $form = $this->createForm(MoodType::class, $mood);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $mood->setPatient($this->getUser());
-            $em->persist($mood);
-            $em->flush();
+            $existingMood = $moodRepository->findOneByPatientAndDate($this->getUser(), $mood->getDay());
+            if (!($existingMood === null)) {
+                $existingMood->setValue($mood->getValue());
+                $existingMood->setComment($mood->getComment());
+                $em->flush();
+            } else {
+                $mood->setPatient($this->getUser());
+                $em->persist($mood);
+                $em->flush();
+            }
             return $this->redirectToRoute('panel_mood');
         }
 
-        $cardContent = "Journée calme, du code tout l'après-midi. Fatigué mais content de sa journée."; //donnée placeholder
-
+        /* $cardContent = "Journée calme, du code tout l'après-midi. Fatigué mais content de sa journée."; */ //donnée placeholder
         return $this->render('panel/mood/index.html.twig', [
-            'cardContent' => $cardContent, // donnée placeholder
+            /* 'cardContent' => $cardContent, // donnée placeholder */
             'moodForm' => $form, //modale pour remplir les moods
             'askedDate' => $askedDate, // année-mois-01 
             'previousMonth' => $previousMonth, // pour le lien Fleche précédent
@@ -75,7 +77,6 @@ final class MoodController extends AbstractController
             'emptyCells' => $emptyCells, //Génerer les cellules vide avant le début du mois
             'moodsByDay' => $moodsByDay, //itérer sur une liste pour mettre la bonne class sur les moods
             'daysInMonth' => $daysInMonth, //pour itérer un nombre correct de fois
-
         ]);
     }
 }

@@ -50,6 +50,7 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
             </div>
             {# Début calendrier #}
             <div class="row mt-1">
+                {# Cellule vide pour le début du mois #}
                 {% if emptyCells != 0 %}
                     {% for i in 1..emptyCells %}
                         <div class="card calendar-cell px-0 border-0 bg-transparent">
@@ -60,11 +61,21 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
                         </div>
                     {% endfor %}
                 {% endif %}
+                {# Cards pour chaque jour dans le mois #}
                 {% for i in 1..daysInMonth %}
-                    <div style="cursor:pointer;" data-action="click->calendar#open" data-date="{{ askedDate|date('Y-m') }}-{{ '%02d'|format(i) }}" class="card calendar-cell px-0 mood2" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    <div
+                        style="cursor:pointer;"
+                        data-action="click->calendar#open"
+                        data-date="{{ askedDate|date('Y-m') }}-{{ '%02d'|format(i) }}"
+                        data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
+                        data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
+                        class=" small card calendar-card calendar-cell px-0 {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
+                        data-bs-toggle="modal"
+                        data-bs-target="#exampleModal"
+                    >
                         <div class="card-header p-0">{{ i }}</div>
                         <div class="card-body p-0">
-                            <p>{{ cardContent }}</p>
+                            <p>{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
                         </div>
                     </div>
                 {% endfor %}
@@ -73,7 +84,7 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
 
         {# Modal: #}
         <!-- Modal -->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div data-turbo="false" {# turbo désactiver car bug a l'actualisation #} class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -82,12 +93,23 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
                     </div>
                     <div class="modal-body">
                         {{ form_start(moodForm) }}
-                        {{ form_end(moodForm) }}
+                        {{ form_row(moodForm.day) }}
+                        <div class="mb-3">
+                            {{ form_label(moodForm.value) }}
+                            <div class="d-flex align-items-center gap-2">
+                                {{ form_widget(moodForm.value) }}
+                                <span id="mood-value-display"></span>
+                            </div>
+                            {{ form_errors(moodForm.value) }}
+                        </div>
+                        {{ form_row(moodForm.comment) }}
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary">Save changes</button>
+                        <button type="submit" class="btn btn-primary">Envoyer</button>
+                        
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
                     </div>
+                    {{ form_end(moodForm) }}
                 </div>
             </div>
         </div>
