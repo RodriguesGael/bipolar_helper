@@ -30,7 +30,8 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
     <a class="nav-link" href={{ path('panel_mood', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}><img src="{{ asset('images/arrow-forward.svg') }}" alt="Arrow Forward" width="50" height="50"></a>
 {% endblock %}
 {% block panelContent %}
-    <div data-controller="calendar">
+    <div data-controller="calendar" data-action="click@window->calendar#close">
+
         <div class="text-center mx-auto container">
             <div class="row ">
                 <div class="col d-none d-lg-block">Lundi</div>
@@ -63,22 +64,23 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
                 {% endif %}
                 {# Cards pour chaque jour dans le mois #}
                 {% for i in 1..daysInMonth %}
-                    <div
-                        style="cursor:pointer;"
-                        data-action="click->calendar#open"
-                        data-date="{{ askedDate|date('Y-m') }}-{{ '%02d'|format(i) }}"
-                        data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
-                        data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
-                        class=" small card calendar-card calendar-cell px-0 {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
-                        data-bs-toggle="modal"
-                        data-bs-target="#exampleModal"
-                    >
-                        <div class="card-header p-0">{{ i }}</div>
-                        <div class="card-body p-0">
-                            <p>{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
+                    <div class="calendar-cell px-0">
+                        <div
+                            style="cursor:pointer;"
+                            data-action="click->calendar#showCard"
+                            data-date="{{ askedDate|date('Y-m') }}-{{ '%02d'|format(i) }}"
+                            data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
+                            data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
+                            class="small card calendar-card {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
+                        >
+                            <div class="card-header p-0">{{ i }}</div>
+                            <div class="card-body p-0">
+                                <p class="mb-0">{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
+                            </div>
                         </div>
                     </div>
                 {% endfor %}
+
             </div>
         </div> 
 
@@ -106,7 +108,7 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary">Envoyer</button>
-                        
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
                     </div>
                     {{ form_end(moodForm) }}
