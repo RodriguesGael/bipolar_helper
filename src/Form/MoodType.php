@@ -5,6 +5,7 @@ namespace App\Form;
 use App\Entity\Mood;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\RangeType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -36,8 +37,13 @@ class MoodType extends AbstractType
                 'label' => 'Commentaire (150 caractères maximum)',
                 'attr' => [
                     'class' => 'mood-comment',
-                    'maxlength'=>150,
+                    'maxlength' => 150,
                 ]
+            ])
+            ->add('submit', SubmitType::class, ['label' => 'Sauvegarder'])
+            ->add('delete', SubmitType::class, [
+                'label' => 'Supprimer',
+                'attr' => ['class' => 'btn-danger'],
             ])
         ;
     }

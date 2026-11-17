@@ -54,14 +54,21 @@ final class MoodController extends AbstractController
         $form = $this->createForm(MoodType::class, $mood);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+
             $existingMood = $moodRepository->findOneByPatientAndDate($this->getUser(), $mood->getDay());
-            if (!($existingMood === null)) {
-                $existingMood->setValue($mood->getValue());
-                $existingMood->setComment($mood->getComment());
-                $em->flush();
-            } else {
-                $mood->setPatient($this->getUser());
-                $em->persist($mood);
+
+            if ($form->get('submit')->isClicked()) {
+                if (!($existingMood === null)) {
+                    $existingMood->setValue($mood->getValue());
+                    $existingMood->setComment($mood->getComment());
+                    $em->flush();
+                } else {
+                    $mood->setPatient($this->getUser());
+                    $em->persist($mood);
+                    $em->flush();
+                }
+            } else if ($form->get('delete')->isClicked() && !($existingMood === null)) {
+                $em->remove($existingMood);
                 $em->flush();
             }
             return $this->redirectToRoute('panel_mood');

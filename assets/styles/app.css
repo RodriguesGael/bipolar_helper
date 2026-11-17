@@ -6,9 +6,9 @@
 }
 
 .calendar-card {
-    position:relative;
-    z-index:0;
-    
+    position: relative;
+    z-index: 0;
+
 }
 
 .calendar-card-expanded {
@@ -60,6 +60,46 @@
 
 .mood10 {
     background-color: #33A05A;
+}
+
+.textMood1 {
+    color: #E85C50;
+}
+
+.textMood2 {
+    color: #EC7A45;
+}
+
+.textMood3 {
+    color: #F0983F;
+}
+
+.textMood4 {
+    color: #F2B33C;
+}
+
+.textMood5 {
+    color: #F0CC3A;
+}
+
+.textMood6 {
+    color: #D4CF3A;
+}
+
+.textMood7 {
+    color: #ADC940;
+}
+
+.textMood8 {
+    color: #8BC34A;
+}
+
+.textMood9 {
+    color: #5BB553;
+}
+
+.textMood10 {
+    color: #33A05A;
 }
 
 /* mood : 1 a 10

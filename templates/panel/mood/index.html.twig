@@ -67,6 +67,7 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
                         style="cursor:pointer;"
                         data-action="click->calendar#open"
                         data-date="{{ askedDate|date('Y-m') }}-{{ '%02d'|format(i) }}"
+                        data-has-mood="{{ moodsByDay[i] is defined ? '1' : '0' }}"
                         data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
                         data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
                         class=" small card calendar-card calendar-cell px-0 {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
@@ -96,18 +97,20 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
                         {{ form_row(moodForm.day) }}
                         <div class="mb-3">
                             {{ form_label(moodForm.value) }}
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex  align-items-center gap-2">
                                 {{ form_widget(moodForm.value) }}
-                                <span id="mood-value-display"></span>
+                                <span class="fs-5" id="mood-value-display"></span>
                             </div>
-                            {{ form_errors(moodForm.value) }}
                         </div>
                         {{ form_row(moodForm.comment) }}
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="btn btn-primary">Envoyer</button>
-                        
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        {{ form_row(moodForm.submit) }}
+                        {{ form_row(moodForm.delete) }}
+                        <div class="mb-3">
+
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        </div>
                     </div>
                     {{ form_end(moodForm) }}
                 </div>
