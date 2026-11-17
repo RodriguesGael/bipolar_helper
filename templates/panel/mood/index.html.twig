@@ -1,0 +1,141 @@
+{% extends 'panel/panel_base.html.twig' %}
+{# 
+Repository
+
+Une méthode qui reçoit l'utilisateur et le mois (premier et dernier jour) et qui retourne ses moods sur cette période.
+
+Controller
+Le mois et l'année demandés, avec le mois en cours par défaut.
+La date du 1er du mois, en DateTimeImmutable.
+Le nombre de jours du mois (format t).
+Le jour de la semaine du 1er (format N), pour savoir combien de cases vides mettre avant.
+Le tableau des jours (de 1 à n), initialisé à null.
+Les moods récupérés, placés à la case de leur jour.
+Le mois précédent et le mois suivant, pour les flèches.
+L'envoi à la vue : le tableau des jours, le nombre de cases vides, le mois et l'année affichés, et les liens précédent / suivant.
+
+Vue
+Les cases vides avant le 1er.
+La boucle sur les jours, découpés en semaines de 7.
+Pour chaque jour : le numéro, la classe moodX selon la note, et la note du jour s'il y en a une.
+Le mois et l'année dans la nav, et les flèches qui pointent vers les bonnes routes.
+Les cases vides après le dernier jour, pour compléter la dernière ligne.
+
+Route
+Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month}), facultatifs. #}
+{% block title %}Panneau-Calendrier d'humeur{% endblock %}
+{% block panelNav %}
+    <a class="nav-link" href={{ path('panel_mood', {year: previousMonth|date('Y'), month: previousMonth|date('m')}) }}><img src="{{ asset('images/arrow-back.svg') }}" alt="arrow Back" width="50" height="50"></a>
+    <p class="text-center">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr') }}</p>
+    <a class="nav-link" href={{ path('panel_mood', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}><img src="{{ asset('images/arrow-forward.svg') }}" alt="Arrow Forward" width="50" height="50"></a>
+{% endblock %}
+{% block panelContent %}
+    <div data-controller="calendar">
+        <div class="text-center mx-auto container">
+            <div class="row ">
+                <div class="col d-none d-lg-block">Lundi</div>
+                <div class="col d-lg-none px-0">Lun</div>
+                <div class="col d-none d-lg-block ">mardi</div>
+                <div class="col d-lg-none px-0">Mar</div>
+                <div class="col d-none d-lg-block">mercredi</div>
+                <div class="col d-lg-none px-0">Mer</div>
+                <div class="col d-none d-lg-block">jeudi</div>
+                <div class="col d-lg-none px-0">Jeu</div>
+                <div class="col d-none d-lg-block">vendredi</div>
+                <div class="col d-lg-none px-0">Ven</div>
+                <div class="col d-none d-lg-block">samedi</div>
+                <div class="col d-lg-none px-0">Sam</div>
+                <div class="col d-none d-lg-block">dimanche</div>
+                <div class="col d-lg-none px-0">Dim</div>
+            </div>
+            {# Début calendrier #}
+            <div class="row mt-1">
+                {# Cellule vide pour le début du mois #}
+                {% if emptyCells != 0 %}
+                    {% for i in 1..emptyCells %}
+                        <div class="card calendar-cell px-0 border-0 bg-transparent">
+                            <div class="card-header p-0 border-0 bg-transparent"></div>
+                            <div class="card-body p-0">
+                                <p></p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                {# Cards pour chaque jour dans le mois #}
+                {% for i in 1..daysInMonth %}
+                    <div
+                        style="cursor:pointer;"
+                        data-action="click->calendar#open"
+                        data-date="{{ askedDate|date('Y-m') }}-{{ '%02d'|format(i) }}"
+                        data-has-mood="{{ moodsByDay[i] is defined ? '1' : '0' }}"
+                        data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
+                        data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
+                        class=" small card calendar-card calendar-cell px-0 {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
+                        data-bs-toggle="modal"
+                        data-bs-target="#exampleModal"
+                    >
+                        <div class="card-header p-0">{{ i }}</div>
+                        <div class="card-body p-0">
+                            <p>{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div> 
+
+        {# Modal: #}
+        <!-- Modal -->
+        <div data-turbo="false" {# turbo désactiver car bug a l'actualisation #} class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Humeur du jour</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        {{ form_start(moodForm) }}
+                        {{ form_row(moodForm.day) }}
+                        <div class="mb-3">
+                            {{ form_label(moodForm.value) }}
+                            <div class="d-flex  align-items-center gap-2">
+                                {{ form_widget(moodForm.value) }}
+                                <span class="fs-5" id="mood-value-display"></span>
+                            </div>
+                        </div>
+                        {{ form_row(moodForm.comment) }}
+                    </div>
+                    <div class="modal-footer">
+                        {{ form_row(moodForm.submit) }}
+                        {{ form_row(moodForm.delete) }}
+                        <div class="mb-3">
+
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        </div>
+                    </div>
+                    {{ form_end(moodForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    {# Card Type :  
+    <div style="cursor:pointer;" data-action="click->calendar#open" data-date="2026-11-01" class="card calendar-cell px-0 mood2" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        <div class="card-header p-0">1</div>
+        <div class="card-body p-0">
+            <p>{{ cardContent }}</p>
+        </div>
+    </div>
+     #}
+
+    {# Card Vide et transparente 
+    <div class="card col px-0 border-0 bg-transparent">
+        <div class="card-header p-0 border-0 bg-transparent"></div>
+        <div class="card-body p-0">
+            <p></p>
+        </div>
+    </div> 
+    #}
+{% endblock %}
+
+

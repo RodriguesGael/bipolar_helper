@@ -1,0 +1,116 @@
+/* Empêche les cases de dépasser ou de s'élargir */
+.calendar-cell {
+    flex: 0 0 calc(100% / 7);
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.calendar-card {
+    position: relative;
+    z-index: 0;
+
+}
+
+.calendar-card-expanded {
+    position: absolute;
+    z-index: 100;
+    height: auto;
+}
+
+.mood-comment {
+    resize: none;
+    field-sizing: content;
+}
+
+.mood1 {
+    background-color: #E85C50;
+}
+
+.mood2 {
+    background-color: #EC7A45;
+}
+
+.mood3 {
+    background-color: #F0983F;
+}
+
+.mood4 {
+    background-color: #F2B33C;
+}
+
+.mood5 {
+    background-color: #F0CC3A;
+}
+
+.mood6 {
+    background-color: #D4CF3A;
+}
+
+.mood7 {
+    background-color: #ADC940;
+}
+
+.mood8 {
+    background-color: #8BC34A;
+}
+
+.mood9 {
+    background-color: #5BB553;
+}
+
+.mood10 {
+    background-color: #33A05A;
+}
+
+.textMood1 {
+    color: #E85C50;
+}
+
+.textMood2 {
+    color: #EC7A45;
+}
+
+.textMood3 {
+    color: #F0983F;
+}
+
+.textMood4 {
+    color: #F2B33C;
+}
+
+.textMood5 {
+    color: #F0CC3A;
+}
+
+.textMood6 {
+    color: #D4CF3A;
+}
+
+.textMood7 {
+    color: #ADC940;
+}
+
+.textMood8 {
+    color: #8BC34A;
+}
+
+.textMood9 {
+    color: #5BB553;
+}
+
+.textMood10 {
+    color: #33A05A;
+}
+
+/* mood : 1 a 10
+#E85C50
+#EC7A45
+#F0983F
+#F2B33C
+#F0CC3A
+#D4CF3A
+#ADC940
+#8BC34A
+#5BB553
+#33A05A
+*/
