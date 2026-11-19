@@ -1,3 +1,7 @@
+{# TODO: 
+-Responsive mobile
+-Navbar mobile 
+#}
 {% extends 'panel/panel_base.html.twig' %}
 {% block title %}Panneau-Calendrier d'humeur{% endblock %}
 {% block panelNav %}
@@ -115,7 +119,13 @@
                                 <span class="fs-5" id="mood-value-display"></span>
                             </div>
                         </div>
-                        {{ form_row(moodForm.comment) }}
+                        <div class="mb-3">
+                            {{ form_label(moodForm.comment) }}
+                            {{ form_widget(moodForm.comment) }}
+                            {# Compteur de caractères restant, appel a la characterLeft() définie dans le MoodType en attribut #} 
+                            <p class="small text-end text-body-secondary" id="characterCount"></p>
+                            {{ form_errors(moodForm.comment) }}
+                        </div>
                     </div>
                     <div class="modal-footer">
                         {{ form_row(moodForm.submit) }}

@@ -50,7 +50,7 @@ export default class extends Controller {
 
         //Affichage dynamique bouton supprimer
         this.toggleDeleteButton(event.currentTarget.dataset.hasMood)
-
+        this.characterLeft()
 
     }
     //Pour le champ range de moodForm Value
@@ -59,5 +59,19 @@ export default class extends Controller {
         document.getElementById('mood-value-display').textContent = event.currentTarget.value
         //Coloration texte selecteur range avec la couleur de l'humeur
         document.getElementById('mood-value-display').classList = 'fs-5 textMood' + event.currentTarget.value
+    }
+
+    //Affichage caractères restant pour le champ commentaires
+    characterLeft() {
+        const textArea = document.getElementById('mood_comment');
+        const charCount = document.getElementById('characterCount');
+        // Nombre maximum de caractères autorisés
+        const maxLength = textArea.getAttribute('maxlength');
+        // Nombre de caractères actuellement saisis
+        const currentLength = textArea.value.length;
+        // Calcul des caractères restants
+        const remaining = maxLength - currentLength;
+        charCount.textContent = remaining + ' caractères restants';
+
     }
 }

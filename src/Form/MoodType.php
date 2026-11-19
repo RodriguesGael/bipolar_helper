@@ -38,6 +38,7 @@ class MoodType extends AbstractType
                 'attr' => [
                     'class' => 'mood-comment',
                     'maxlength' => 150,
+                    'data-action'=> "input->calendar#characterLeft",
                 ]
             ])
             ->add('submit', SubmitType::class, ['label' => 'Sauvegarder'])
