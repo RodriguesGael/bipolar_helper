@@ -30,7 +30,7 @@ class MoodRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function findOneByPatientAndDate(Patient $patient, DateTimeImmutable $askedDate)
+    public function findOneByPatientAndDate(Patient $patient, DateTimeImmutable $askedDate): ?Mood
     {
         return $this->createQueryBuilder('m')
             ->andWhere('m.patient = :patient')

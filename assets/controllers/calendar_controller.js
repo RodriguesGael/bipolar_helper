@@ -1,5 +1,4 @@
 import { Controller } from "@hotwired/stimulus"
-import { Modal } from "bootstrap"
 
 export default class extends Controller {
     //Affichage bouton supprimer du formulaire seulement si il est possible de supprimer
@@ -11,25 +10,6 @@ export default class extends Controller {
             deleteButton.classList.add('d-none')
         }
     }
-
-    //réouverture de la modale si le formulaire a des erreurs
-    //affichage d'un toast plutot, la seul erreur possible étant de remplir un jour futur
-    /* static values = { openModal: Boolean }
-    connect() {
-        if (this.openModalValue) {
-            const valueInput = document.getElementById('mood_value')
-            const valueDisplay = document.getElementById('mood-value-display')
-            valueDisplay.textContent = valueInput.value
-            valueDisplay.classList = 'fs-5 textMood' + valueInput.value
-
-            //Affichage du bouton supprimer selon le jour envoyé
-            const dateInput = document.getElementById('mood_day')
-            const card = this.element.querySelector(`[data-date="${dateInput.value}"]`)
-            this.toggleDeleteButton(card ? card.dataset.hasMood : '0')
-
-            Modal.getOrCreateInstance(document.getElementById('exampleModal')).show()
-        }
-    } */
 
     //Attribue les valeurs des humeurs a la modale de maniere dynamique
     open(event) {
