@@ -36,6 +36,7 @@ security:
             # switch_user: true
 
     # Note: Only the *first* matching rule is applied
+    #Redirection vers la page login selon les roles
     access_control:
         - { path: ^/panel, roles: ROLE_USER }
         # - { path: ^/admin, roles: ROLE_ADMIN }

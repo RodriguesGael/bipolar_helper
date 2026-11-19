@@ -17,6 +17,13 @@ final class MoodController extends AbstractController
     #[Route('/mood/{year}/{month}', name: 'panel_mood', requirements: ['year' => '\d{4}', 'month' => '0?[1-9]|1[0-2]'])]
     public function index(Request $request, MoodRepository $moodRepository, EntityManagerInterface $em, ?int $year = null, ?int $month = null): Response
     {
+        //Si le formulaire pour allez a une date précise est envoyé :
+        $monthQuery = $request->query->get('month');
+        $yearQuery = $request->query->get('year');
+        if ($monthQuery != null && $yearQuery != null) {
+            return $this->redirectToRoute('panel_mood', ['year' => $yearQuery, 'month' => $monthQuery]);
+        }
+
         //Donnée pour la vue 
         $actualDate = new \DateTimeImmutable();
         //Assignation du mois/année par défaut a aujourdhui si slug vide
@@ -53,25 +60,39 @@ final class MoodController extends AbstractController
         $mood = new Mood();
         $form = $this->createForm(MoodType::class, $mood);
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
 
             $existingMood = $moodRepository->findOneByPatientAndDate($this->getUser(), $mood->getDay());
 
-            if ($form->get('submit')->isClicked()) {
+            /** @var \Symfony\Component\Form\SubmitButton $submitButton */
+            $submitButton = $form->get('submit');
+            /** @var \Symfony\Component\Form\SubmitButton $deleteButton */
+            $deleteButton = $form->get('delete');
+
+            if ($submitButton->isClicked()) {
                 if (!($existingMood === null)) {
                     $existingMood->setValue($mood->getValue());
                     $existingMood->setComment($mood->getComment());
                     $em->flush();
+                    $this->addFlash('success', 'Humeur modifié');
                 } else {
                     $mood->setPatient($this->getUser());
                     $em->persist($mood);
                     $em->flush();
+                    $this->addFlash('success', 'Humeur enregistré');
                 }
-            } else if ($form->get('delete')->isClicked() && !($existingMood === null)) {
+            } else if ($deleteButton->isClicked() && !($existingMood === null)) {
                 $em->remove($existingMood);
                 $em->flush();
+                $this->addFlash('success', 'suppression effectué');
             }
-            return $this->redirectToRoute('panel_mood');
+            return $this->redirectToRoute('panel_mood', ['year' => $year, 'month' => $month]);
+        } else if ($form->isSubmitted() && !$form->isValid()) {
+            $form->getErrors(true);
+            foreach ($form->getErrors(true) as $error) {
+                $this->addFlash('danger', $error->getMessage());
+            }
         }
 
         /* $cardContent = "Journée calme, du code tout l'après-midi. Fatigué mais content de sa journée."; */ //donnée placeholder
@@ -84,6 +105,7 @@ final class MoodController extends AbstractController
             'emptyCells' => $emptyCells, //Génerer les cellules vide avant le début du mois
             'moodsByDay' => $moodsByDay, //itérer sur une liste pour mettre la bonne class sur les moods
             'daysInMonth' => $daysInMonth, //pour itérer un nombre correct de fois
+            'openModal' => $form->isSubmitted() && !$form->isValid() //Réouverture modal si le formulaire déclare une erreur 
         ]);
     }
 }
