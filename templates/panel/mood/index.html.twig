@@ -1,33 +1,44 @@
 {% extends 'panel/panel_base.html.twig' %}
-{# 
-Repository
-
-Une méthode qui reçoit l'utilisateur et le mois (premier et dernier jour) et qui retourne ses moods sur cette période.
-
-Controller
-Le mois et l'année demandés, avec le mois en cours par défaut.
-La date du 1er du mois, en DateTimeImmutable.
-Le nombre de jours du mois (format t).
-Le jour de la semaine du 1er (format N), pour savoir combien de cases vides mettre avant.
-Le tableau des jours (de 1 à n), initialisé à null.
-Les moods récupérés, placés à la case de leur jour.
-Le mois précédent et le mois suivant, pour les flèches.
-L'envoi à la vue : le tableau des jours, le nombre de cases vides, le mois et l'année affichés, et les liens précédent / suivant.
-
-Vue
-Les cases vides avant le 1er.
-La boucle sur les jours, découpés en semaines de 7.
-Pour chaque jour : le numéro, la classe moodX selon la note, et la note du jour s'il y en a une.
-Le mois et l'année dans la nav, et les flèches qui pointent vers les bonnes routes.
-Les cases vides après le dernier jour, pour compléter la dernière ligne.
-
-Route
-Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month}), facultatifs. #}
 {% block title %}Panneau-Calendrier d'humeur{% endblock %}
 {% block panelNav %}
-    <a class="nav-link" href={{ path('panel_mood', {year: previousMonth|date('Y'), month: previousMonth|date('m')}) }}><img src="{{ asset('images/arrow-back.svg') }}" alt="arrow Back" width="50" height="50"></a>
-    <p class="text-center">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr') }}</p>
-    <a class="nav-link" href={{ path('panel_mood', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}><img src="{{ asset('images/arrow-forward.svg') }}" alt="Arrow Forward" width="50" height="50"></a>
+    <div class="w-100 d-flex flex-column flex-lg-row align-items-center gap-2 px-2">
+        {# div vide pour centrer les flèches, seulement en grand écran #}
+        <div class="col d-none d-lg-block"></div>
+        {# Mois + nav fléche #}
+        <div class="col d-flex justify-content-center align-items-center">
+            <a class="nav-link fs-4" href="{{ path('panel_mood', {year: previousMonth|date('Y'), month: previousMonth|date('m')}) }}" aria-label="Mois précédent"><i class="fa-solid fa-circle-arrow-left"></i></a>
+            <p class="m-0">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr')|capitalize }}</p>
+            <a class="nav-link fs-4" href="{{ path('panel_mood', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}" aria-label="Mois Suivant"><i class="fa-solid fa-circle-arrow-right"></i></a> 
+        </div>
+        {# Form navigation  #}
+        <form class="col d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2" method="get">
+            <label class="form-label m-0" for="month">Mois :</label>
+            <select class="form-select w-auto" name="month" id="month">
+                {% for month in 1..12 %}
+                    <option
+                        value="{{ ('2000-' ~ month ~ '-01')|date('m') }}"
+                        {% if month == askedDate|date('m') %}
+                        selected
+                        {% endif %}
+                    >{{ ('2000-' ~ month ~ '-01')|format_date(pattern: 'MMMM', locale: 'fr')|capitalize }}</option>
+                {% endfor %}
+            </select>
+            <label class="form-label m-0" for="year">Année :</label>
+            <select class="form-select w-auto" name="year" id="year">
+                {# affichage jusqu'a n-5 #}
+                {% for year in ('now'|date('Y') - 5)..('now'|date('Y')) %}
+                    <option
+                        value="{{ year }}"
+                        {% if year == askedDate|date('Y') %}
+                        selected
+                        {% endif %}
+                    >{{ year }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Rechercher</button> 
+        </form>
+    </div>
+
 {% endblock %}
 {% block panelContent %}
     <div data-controller="calendar">
@@ -35,17 +46,17 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
             <div class="row ">
                 <div class="col d-none d-lg-block">Lundi</div>
                 <div class="col d-lg-none px-0">Lun</div>
-                <div class="col d-none d-lg-block ">mardi</div>
+                <div class="col d-none d-lg-block ">Mardi</div>
                 <div class="col d-lg-none px-0">Mar</div>
-                <div class="col d-none d-lg-block">mercredi</div>
+                <div class="col d-none d-lg-block">Mercredi</div>
                 <div class="col d-lg-none px-0">Mer</div>
-                <div class="col d-none d-lg-block">jeudi</div>
+                <div class="col d-none d-lg-block">Jeudi</div>
                 <div class="col d-lg-none px-0">Jeu</div>
-                <div class="col d-none d-lg-block">vendredi</div>
+                <div class="col d-none d-lg-block">Vendredi</div>
                 <div class="col d-lg-none px-0">Ven</div>
-                <div class="col d-none d-lg-block">samedi</div>
+                <div class="col d-none d-lg-block">Samedi</div>
                 <div class="col d-lg-none px-0">Sam</div>
-                <div class="col d-none d-lg-block">dimanche</div>
+                <div class="col d-none d-lg-block">Dimanche</div>
                 <div class="col d-lg-none px-0">Dim</div>
             </div>
             {# Début calendrier #}
@@ -72,7 +83,7 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
                         data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
                         class=" small card calendar-card calendar-cell px-0 {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
                         data-bs-toggle="modal"
-                        data-bs-target="#exampleModal"
+                        data-bs-target="#moodModal"
                     >
                         <div class="card-header p-0">{{ i }}</div>
                         <div class="card-body p-0">
@@ -85,15 +96,17 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
 
         {# Modal: #}
         <!-- Modal -->
-        <div data-turbo="false" {# turbo désactiver car bug a l'actualisation #} class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="moodModal" tabindex="-1" aria-labelledby="moodModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
+                    {{ form_start(moodForm) }}
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModalLabel">Humeur du jour</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h1 class="modal-title fs-5" id="moodModalLabel">Humeur du jour</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
                     </div>
+                    {# alerte afficher dynamiquement #}
+                    <div class="alert alert-danger m-0 d-none" role="alert" id="futurDayAlert">Impossible de remplir un jour futur</div>
                     <div class="modal-body">
-                        {{ form_start(moodForm) }}
                         {{ form_row(moodForm.day) }}
                         <div class="mb-3">
                             {{ form_label(moodForm.value) }}
@@ -107,10 +120,7 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
                     <div class="modal-footer">
                         {{ form_row(moodForm.submit) }}
                         {{ form_row(moodForm.delete) }}
-                        <div class="mb-3">
-
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-                        </div>
+                            <button type="button" class=" mb-3 btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
                     </div>
                     {{ form_end(moodForm) }}
                 </div>
@@ -118,24 +128,6 @@ Des paramètres mois et année dans l'URL (par exemple /panel/mood/{year}/{month
         </div>
     </div>
 
-    
-    {# Card Type :  
-    <div style="cursor:pointer;" data-action="click->calendar#open" data-date="2026-11-01" class="card calendar-cell px-0 mood2" data-bs-toggle="modal" data-bs-target="#exampleModal">
-        <div class="card-header p-0">1</div>
-        <div class="card-body p-0">
-            <p>{{ cardContent }}</p>
-        </div>
-    </div>
-     #}
-
-    {# Card Vide et transparente 
-    <div class="card col px-0 border-0 bg-transparent">
-        <div class="card-header p-0 border-0 bg-transparent"></div>
-        <div class="card-body p-0">
-            <p></p>
-        </div>
-    </div> 
-    #}
 {% endblock %}
 
 

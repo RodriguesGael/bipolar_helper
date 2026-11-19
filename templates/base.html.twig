@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script src="https://kit.fontawesome.com/c67fdac7c4.js" crossorigin="anonymous"></script>
         <title>{% block title %}{% endblock %}</title>
         
         {% block stylesheets %}{% endblock %}
@@ -18,6 +19,9 @@
             {% endblock %}
         </header>
         <main class="flex-grow-1">
+            {% block toast %}
+                {{ include('partials/_toasts.html.twig') }}
+            {% endblock %}
             {% block body %}
         
             {% endblock %}

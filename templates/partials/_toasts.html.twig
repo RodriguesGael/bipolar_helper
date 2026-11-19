@@ -1,0 +1,28 @@
+
+{# 
+label pour les flash : 
+succes
+danger
+warning
+info
+#}
+{% set titles = {success: 'Succès', danger: 'Erreur', warning: 'Attention', info: 'Information'} %}
+{% for label, messages in app.flashes %}
+    <div class="toast text-bg-{{ label }} position-fixed z-3  start-50 translate-middle-x" 
+    role="alert" aria-live="assertive" aria-atomic="true"
+    data-controller="toast">
+        <div class="d-flex">
+            <div class="toast-body">
+                <p class="me-auto m-0">
+                    <strong>
+                        {{ titles[label] }}
+                    </strong><br>
+                    {% for message in messages %}
+                        {{ message }}.<br>
+                    {% endfor %}
+                </p>
+            </div>
+            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+        </div>
+    </div>
+{% endfor %}

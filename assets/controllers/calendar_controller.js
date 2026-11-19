@@ -1,12 +1,37 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+    //Affichage bouton supprimer du formulaire seulement si il est possible de supprimer
+    toggleDeleteButton(hasMood) {
+        const deleteButton = document.getElementById('mood_delete')
+        if (hasMood === '1') {
+            deleteButton.classList.remove('d-none')
+        } else {
+            deleteButton.classList.add('d-none')
+        }
+    }
+
     //Attribue les valeurs des humeurs a la modale de maniere dynamique
     open(event) {
+        //Retrait des message d'erreur précédent si il y en a
+        const errorDivs = document.querySelectorAll('.invalid-feedback')
+        errorDivs.forEach(div => div.remove())
+        const errorStyle = document.querySelectorAll('.is-invalid')
+        errorStyle.forEach(style => style.classList.remove('is-invalid'))
+
         //remplissage champ date si pré éxistant
         const date = event.currentTarget.dataset.date
         const dateInput = document.getElementById('mood_day')//l'id est celui généré par symfony
         dateInput.value = date
+        //Affichage alert dans la modale si le jour est futur a aujourdhui
+        const today = new Date().toLocaleDateString('fr-CA')
+        if (event.currentTarget.dataset.date > today) {
+            document.getElementById('mood_submit').classList.add('d-none')
+            document.getElementById('futurDayAlert').classList.remove('d-none')
+        } else {
+            document.getElementById('mood_submit').classList.remove('d-none')
+            document.getElementById('futurDayAlert').classList.add('d-none')
+        }
 
         //remplissage champ valeur si pré éxistant
         const value = event.currentTarget.dataset.value
@@ -24,13 +49,8 @@ export default class extends Controller {
         commentInput.value = comment
 
         //Affichage dynamique bouton supprimer
-        const hasMood = event.currentTarget.dataset.hasMood
-        const deleteButton = document.getElementById('mood_delete')
-        if (hasMood === '0') {
-            deleteButton.classList.add('d-none')
-        } else {
-            deleteButton.classList.remove('d-none')
-        }
+        this.toggleDeleteButton(event.currentTarget.dataset.hasMood)
+
 
     }
     //Pour le champ range de moodForm Value
