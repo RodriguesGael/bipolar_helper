@@ -1,3 +1,18 @@
+/* permet au contenu du panneau de rétrécir (sinon les charts bloquent le responsive) */
+.panel-content {
+    min-width: 0;
+}
+
+/* hauteur des charts */
+.chart-container {
+    height: 300px;
+}
+
+@media (min-width: 992px) {
+    .chart-container {
+        height: 400px;
+    }
+}
 /* Empêche les cases de dépasser ou de s'élargir */
 .calendar-cell {
     flex: 0 0 calc(100% / 7);

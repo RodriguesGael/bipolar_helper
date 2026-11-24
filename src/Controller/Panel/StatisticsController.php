@@ -2,7 +2,6 @@
 
 namespace App\Controller\Panel;
 
-use App\Entity\Mood;
 use App\Repository\MoodRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,7 +21,7 @@ final class StatisticsController extends AbstractController
         //Si le formulaire pour allez a une date précise est envoyé :
         $monthQuery = $request->query->get('month');
         $yearQuery = $request->query->get('year');
-        if ($monthQuery != null && $yearQuery != null) {
+        if ($monthQuery != null && $yearQuery != null ) {
             return $this->redirectToRoute('panel_statistics', ['year' => $yearQuery, 'month' => $monthQuery]);
         }
         //Donnée pour la vue 
@@ -52,26 +51,26 @@ final class StatisticsController extends AbstractController
             '9' => 0,
             '10' => 0,
         ];
+
         foreach ($moods as $mood) {
-            $valuesByDay[(int) $mood->getDay()->format('j')] = $mood->getValue();
-            $moodCounter[($mood->getValue())]++; //Tableau du nombre de jour par mood pour la chart Pie
+            $valuesByDay[(int) $mood->getDay()->format('j')] = $mood->getValue(); //tableau qui associe jour=>valuer humeur pour la lineChart
+            $moodCounter[($mood->getValue())]++; //Tableau qui compte le nombre de jour par mood pour la chart Pie
         }
 
-        /* 
-        valuesByDay :  [
-        1 => 5
-            ]
-        */
-        /* need :
-taille max du graph
- */
-        $daysInMonth = $askedDate->format('t');
+        $daysInMonth = $askedDate->format('t'); //compte du nombre de jour dans le mois
         $labelsForLineChart = [];
-        for($i = 1; $i <= $daysInMonth;$i++){
-            $labelsForLineChart [] = $i;
+        //chaque jour je rajoute le tableau de label
+        //et je définie les jours vide du mois a null
+        for ($i = 1; $i <= $daysInMonth; $i++) {
+            $labelsForLineChart[] = $i;
+            if (!array_key_exists($i, $valuesByDay)) {
+                $valuesByDay[$i] = null;
+            }
         }
-        
-            $lineChart = $chartBuilder->createChart(Chart::TYPE_LINE);
+        //Trie du tableau par ordre croissant des clé pour qu'il se relie au bon label
+        ksort($valuesByDay);
+        //lineChart Humeur sur le mois
+        $lineChart = $chartBuilder->createChart(Chart::TYPE_LINE);
         $lineChart->setData([
             'labels' => $labelsForLineChart,
             'datasets' => [
@@ -79,7 +78,7 @@ taille max du graph
                     'label' => 'Humeur',
                     'backgroundColor' => 'rgb(255, 99, 132)',
                     'borderColor' => 'rgb(255, 99, 132)',
-                    'data' => [0, 4, 5, 2, 2, 3, 4],
+                    'data' => array_values($valuesByDay),
                 ],
             ],
         ]);
@@ -91,12 +90,14 @@ taille max du graph
                     'suggestedMax' => 10,
                 ],
             ],
+
+            'spanGaps' => true,
             'maintainAspectRatio' => false,
         ]);
 
 
 
-
+        //PieChart Répartition de l'humeur
         $pieChart = $chartBuilder->createChart(Chart::TYPE_PIE);
         $pieChart->setData([
             'labels' => ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
@@ -124,10 +125,17 @@ taille max du graph
         $pieChart->setOptions([
             'hoverOffset' => 4,
             'maintainAspectRatio' => false,
-
+            'borderColor' => '#fff',
+            'borderWidth' => 1,
         ]);
 
+        //Si aucune donnée n'est présente, je renvoie noData a true a la vue pour le notifier a l'utilisateur
+        $noData = false;
+        if (empty($moods)) {
+            $noData = true;
+        }
         return $this->render('panel/statistics/index.html.twig', [
+            'noData' => $noData,
             'pieChart' => $pieChart,
             'lineChart' => $lineChart,
             'askedDate' => $askedDate, // année-mois-01 

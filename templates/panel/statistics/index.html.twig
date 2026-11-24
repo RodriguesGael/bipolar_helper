@@ -27,8 +27,7 @@
             <label class="form-label m-0" for="year">Année :</label>
             <select class="form-select w-auto" name="year" id="year">
                 {# affichage jusqu'a n-5 #}
-                {% for year in ('now'|date('Y') - 5)..('now'|date('Y')) %}
-                    <option
+                {% for year in min('now'|date('Y') - 5, askedDate|date('Y'))..max('now'|date('Y'), askedDate|date('Y')) %}                    <option
                         value="{{ year }}"
                         {% if year == askedDate|date('Y') %}
                         selected
@@ -42,66 +41,30 @@
 {% endblock %}
 {% block panelContent %}
     <div class="mt-4 container-fluid">
-
-        <div class="row g-4">
-
-            <div class="col">
+        {% if noData %}
+            <p class="fs-2 mt-5 text-center">Aucune donnée pour ce mois ci </p>
+        {% else %}
+            <div class="m-2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h3 class="card-title text-center">Jour up</h3>
-                        <p class="card-text text-center">50</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h3 class="card-title text-center">Jour up</h3>
-                        <p class="card-text text-center">50</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h3 class="card-title text-center">Jour up</h3>
-                        <p class="card-text text-center">50</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body ">
-                        <h3 class="card-title text-center">Jour up</h3>
-                        <p class="card-text text-center">50</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4 mt-0">
-            
-                <div class="col">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h3 class="card-title text-center">Répartition de l'humeur </h3>
-                            <div class="position-relative">{{ render_chart(lineChart) }}</div>
+                        <h3 class="card-title text-center">Humeur sur le mois</h3>
+                        <div class="position-relative chart-container">
+                            {{ render_chart(lineChart, {'data-controller': 'statistics'}) }}
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="col">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h3 class="card-title text-center">Humeur dans le temps</h3>
-                            <div class="position-relative">{{ render_chart(pieChart) }}</div>
+            <div class="m-2">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-center">Répartition de l'humeur </h3>
+                        <div class="position-relative chart-container">
+                            {{ render_chart(pieChart) }}
                         </div>
                     </div>
                 </div>
-
             </div>
-        
-
-        </div>
-        {# You can pass HTML attributes as a second argument to add them on the <canvas> tag #}
-        {# {{ render_chart(chart, {'class': 'my-chart'}) }} #}
+        {% endif %}
+    </div>
 {% endblock %}
