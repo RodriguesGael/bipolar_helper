@@ -2,8 +2,106 @@
 
 {% block title %}Panneau-Statistiques{% endblock %}
 {% block panelNav %}
-    <p>Pannel Nav</p>
+    <div class="w-100 d-flex flex-column flex-lg-row align-items-center gap-2 px-2">
+        {# div vide pour centrer les flèches, seulement en grand écran #}
+        <div class="col d-none d-lg-block"></div>
+        {# Mois + nav fléche #}
+        <div class="col d-flex justify-content-center align-items-center">
+            <a class="nav-link fs-4" href="{{ path('panel_statistics', {year: previousMonth|date('Y'), month: previousMonth|date('m')}) }}" aria-label="Mois précédent"><i class="fa-solid fa-circle-arrow-left"></i></a>
+            <p class="m-0">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr')|capitalize }}</p>
+            <a class="nav-link fs-4" href="{{ path('panel_statistics', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}" aria-label="Mois Suivant"><i class="fa-solid fa-circle-arrow-right"></i></a> 
+        </div>
+        {# Form navigation  #}
+        <form class="col d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2" method="get">
+            <label class="form-label m-0" for="month">Mois :</label>
+            <select class="form-select w-auto" name="month" id="month">
+                {% for month in 1..12 %}
+                    <option
+                        value="{{ ('2000-' ~ month ~ '-01')|date('m') }}"
+                        {% if month == askedDate|date('m') %}
+                        selected
+                        {% endif %}
+                    >{{ ('2000-' ~ month ~ '-01')|format_date(pattern: 'MMMM', locale: 'fr')|capitalize }}</option>
+                {% endfor %}
+            </select>
+            <label class="form-label m-0" for="year">Année :</label>
+            <select class="form-select w-auto" name="year" id="year">
+                {# affichage jusqu'a n-5 #}
+                {% for year in ('now'|date('Y') - 5)..('now'|date('Y')) %}
+                    <option
+                        value="{{ year }}"
+                        {% if year == askedDate|date('Y') %}
+                        selected
+                        {% endif %}
+                    >{{ year }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Rechercher</button> 
+        </form>
+    </div>
 {% endblock %}
 {% block panelContent %}
-    <p>Panneau des stats</p>
+    <div class="mt-4 container-fluid">
+
+        <div class="row g-4">
+
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-center">Jour up</h3>
+                        <p class="card-text text-center">50</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-center">Jour up</h3>
+                        <p class="card-text text-center">50</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-center">Jour up</h3>
+                        <p class="card-text text-center">50</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body ">
+                        <h3 class="card-title text-center">Jour up</h3>
+                        <p class="card-text text-center">50</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-0">
+            
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title text-center">Répartition de l'humeur </h3>
+                            <div class="position-relative">{{ render_chart(lineChart) }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title text-center">Humeur dans le temps</h3>
+                            <div class="position-relative">{{ render_chart(pieChart) }}</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        
+
+        </div>
+        {# You can pass HTML attributes as a second argument to add them on the <canvas> tag #}
+        {# {{ render_chart(chart, {'class': 'my-chart'}) }} #}
 {% endblock %}
