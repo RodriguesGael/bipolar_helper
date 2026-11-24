@@ -18,6 +18,7 @@ class MoodRepository extends ServiceEntityRepository
         parent::__construct($registry, Mood::class);
     }
 
+    //Retourne un mois
     public function findByPatientAndMonth(Patient $patient, DateTimeImmutable $askedDate, DateTimeImmutable $nextMonth): array
     {
         return $this->createQueryBuilder('m')
@@ -30,6 +31,7 @@ class MoodRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    //retourne une journée
     public function findOneByPatientAndDate(Patient $patient, DateTimeImmutable $askedDate): ?Mood
     {
         return $this->createQueryBuilder('m')
@@ -40,6 +42,7 @@ class MoodRepository extends ServiceEntityRepository
             ->getQuery()
             ->getOneOrNullResult();
     }
+
     //    /**
     //     * @return Mood[] Returns an array of Mood objects
     //     */
