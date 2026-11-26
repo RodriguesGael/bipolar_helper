@@ -128,9 +128,10 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        {{ form_row(moodForm.submit) }}
-                        {{ form_row(moodForm.delete) }}
-                            <button type="button" class=" mb-3 btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        {# me-auto pousse supprimer a gauche, loin de sauvegarder #}
+                        {{ form_widget(moodForm.delete, {attr: {class: 'btn-danger me-auto'}}) }}
+                        {{ form_widget(moodForm.submit) }}
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
                     </div>
                     {{ form_end(moodForm) }}
                 </div>

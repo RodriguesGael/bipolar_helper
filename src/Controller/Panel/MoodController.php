@@ -17,7 +17,7 @@ final class MoodController extends AbstractController
     #[Route('/mood/{year}/{month}', name: 'panel_mood', requirements: ['year' => '\d{4}', 'month' => '0?[1-9]|1[0-2]'])]
     public function index(Request $request, MoodRepository $moodRepository, EntityManagerInterface $em, ?int $year = null, ?int $month = null): Response
     {
-        //Si le formulaire pour allez a une date précise est envoyé :
+        //Si le formulaire de navigation est envoyé :
         $monthQuery = $request->query->get('month');
         $yearQuery = $request->query->get('year');
         if ($monthQuery != null && $yearQuery != null) {

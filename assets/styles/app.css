@@ -1,4 +1,4 @@
-/* permet au contenu du panneau de rétrécir (sinon les charts bloquent le responsive) */
+/* permet au contenu du panneau de rétrécir sinon les charts bloquent le responsive */
 .panel-content {
     min-width: 0;
 }
