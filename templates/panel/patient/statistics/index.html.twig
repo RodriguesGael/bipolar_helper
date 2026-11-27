@@ -1,4 +1,4 @@
-{% extends 'panel/panel_base.html.twig' %}
+{% extends 'panel/patient/panel_base.html.twig' %}
 
 {% block title %}Panneau-Statistiques{% endblock %}
 {% block panelNav %}
@@ -7,9 +7,9 @@
         <div class="col d-none d-lg-block"></div>
         {# Mois + nav fléche #}
         <div class="col d-flex justify-content-center align-items-center">
-            <a class="nav-link fs-4" href="{{ path('panel_statistics', {year: previousMonth|date('Y'), month: previousMonth|date('m')}) }}" aria-label="Mois précédent"><i class="fa-solid fa-circle-arrow-left"></i></a>
+            <a class="nav-link fs-4" href="{{ path('panel_patient_statistics', {year: previousMonth|date('Y'), month: previousMonth|date('m')}) }}" aria-label="Mois précédent"><i class="fa-solid fa-circle-arrow-left"></i></a>
             <p class="m-0">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr')|capitalize }}</p>
-            <a class="nav-link fs-4" href="{{ path('panel_statistics', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}" aria-label="Mois Suivant"><i class="fa-solid fa-circle-arrow-right"></i></a> 
+            <a class="nav-link fs-4" href="{{ path('panel_patient_statistics', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}" aria-label="Mois Suivant"><i class="fa-solid fa-circle-arrow-right"></i></a> 
         </div>
         {# Form navigation  #}
         <form class="col d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2" method="get">

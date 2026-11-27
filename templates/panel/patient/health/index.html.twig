@@ -1,4 +1,4 @@
-{% extends 'panel/panel_base.html.twig' %}
+{% extends 'panel/patient/panel_base.html.twig' %}
 
 {% block title %}Panneau-Santé{% endblock %}
 {% block panelNav %}
@@ -64,7 +64,7 @@
                                         data-action="click->treatment#confirmDelete"
                                         data-bs-toggle="modal"
                                         data-bs-target="#deleteTreatmentModal"
-                                        data-url="{{ path('panel_treatment_delete', {id: treatment.id}) }}"
+                                        data-url="{{ path('panel_patient_treatment_delete', {id: treatment.id}) }}"
                                         data-medication="{{ treatment.medication }}"
                                     ><i class="fa-solid fa-trash-can"></i></button>
                                 </div>
@@ -126,7 +126,7 @@
                                             data-action="click->contact#confirmDelete"
                                             data-bs-toggle="modal"
                                             data-bs-target="#deleteContactModal"
-                                            data-url="{{ path('panel_contact_delete', {id: contact.id}) }}"
+                                            data-url="{{ path('panel_patient_contact_delete', {id: contact.id}) }}"
                                             data-lastname="{{ contact.lastname }}"
                                         ><i class="fa-solid fa-trash-can"></i></button>
                                     </div>

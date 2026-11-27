@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Panel;
+namespace App\Controller\Panel\Patient;
 
 use App\Entity\Mood;
 use App\Form\MoodType;
@@ -11,17 +11,17 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/panel')]
+#[Route('/panel/patient')]
 final class MoodController extends AbstractController
 {
-    #[Route('/mood/{year}/{month}', name: 'panel_mood', requirements: ['year' => '\d{4}', 'month' => '0?[1-9]|1[0-2]'])]
+    #[Route('/mood/{year}/{month}', name: 'panel_patient_mood', requirements: ['year' => '\d{4}', 'month' => '0?[1-9]|1[0-2]'])]
     public function index(Request $request, MoodRepository $moodRepository, EntityManagerInterface $em, ?int $year = null, ?int $month = null): Response
     {
         //Si le formulaire de navigation est envoyé :
         $monthQuery = $request->query->get('month');
         $yearQuery = $request->query->get('year');
         if ($monthQuery != null && $yearQuery != null) {
-            return $this->redirectToRoute('panel_mood', ['year' => $yearQuery, 'month' => $monthQuery]);
+            return $this->redirectToRoute('panel_patient_mood', ['year' => $yearQuery, 'month' => $monthQuery]);
         }
 
         //Donnée pour la vue 
@@ -87,13 +87,13 @@ final class MoodController extends AbstractController
                 $em->flush();
                 $this->addFlash('success', 'Suppression effectuée');
             }
-            return $this->redirectToRoute('panel_mood', ['year' => $year, 'month' => $month]);
+            return $this->redirectToRoute('panel_patient_mood', ['year' => $year, 'month' => $month]);
         } else if ($form->isSubmitted() && !$form->isValid()) {
             foreach ($form->getErrors(true) as $error) {
                 $this->addFlash('danger', $error->getMessage());
             }
         }
-        return $this->render('panel/mood/index.html.twig', [
+        return $this->render('panel/patient/mood/index.html.twig', [
             'moodForm' => $form, //modale pour remplir les moods
             'askedDate' => $askedDate, // année-mois-01 
             'previousMonth' => $previousMonth, // pour le lien Fleche précédent

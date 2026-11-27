@@ -24,8 +24,11 @@
                     </div>
                     <div class="offcanvas-body d-flex flex-column flex-lg-row justify-content-lg-end  justify-content-between gap-3">
                         <div class="d-flex flex-column flex-lg-row gap-3">
-                            {% if app.user %}
-                                <a href="{{ path('panel_home') }}" class="btn btn-info">Panel</a>
+                            {% if is_granted('ROLE_PATIENT')%}
+                                <a href="{{ path('panel_patient_home') }}" class="btn btn-info">Panel</a>
+                                <a href="{{ path('logout') }}" class="btn btn-danger">logout</a>
+                            {% elseif is_granted('ROLE_CAREGIVER') %}
+                                <a href="{{ path('panel_caregiver_home') }}" class="btn btn-info">Panel</a>
                                 <a href="{{ path('logout') }}" class="btn btn-danger">logout</a>
                             {% else %}
                                 <a href="{{ path('login') }}" class="btn btn-info">Connexion</a>

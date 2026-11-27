@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Panel;
+namespace App\Controller\Panel\Patient;
 
 use App\Entity\Contact;
 use App\Entity\Treatment;
@@ -14,11 +14,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/panel')]
+#[Route('/panel/patient')]
 
 final class HealthController extends AbstractController
 {
-    #[Route('/health', name: 'panel_health')]
+    #[Route('/health', name: 'panel_patient_health')]
     public function index(Request $request, EntityManagerInterface $em, TreatmentRepository $treatmentRepository, ContactRepository $contactRepository): Response
     {
         //Traitement
@@ -46,7 +46,7 @@ final class HealthController extends AbstractController
                 $em->flush();
                 $this->addFlash('success', 'Traitement enregistré');
             }
-            return $this->redirectToRoute('panel_health');
+            return $this->redirectToRoute('panel_patient_health');
         }
 
         //Contact
@@ -74,11 +74,11 @@ final class HealthController extends AbstractController
                 $em->flush();
                 $this->addFlash('success', 'Contact enregistré');
             }
-            return $this->redirectToRoute('panel_health');
+            return $this->redirectToRoute('panel_patient_health');
         }
 
 
-        return $this->render('panel/health/index.html.twig', [
+        return $this->render('panel/patient/health/index.html.twig', [
             'treatmentForm' => $treatmentForm,
             'treatments' => $treatments,
             'contactForm' => $contactForm,
@@ -87,7 +87,7 @@ final class HealthController extends AbstractController
     }
 
     //Suppression d'un traitement depuis la modale de confirmation
-    #[Route('/health/treatment/{id}/delete', name: 'panel_treatment_delete', methods: ['POST'])]
+    #[Route('/health/treatment/{id}/delete', name: 'panel_patient_treatment_delete', methods: ['POST'])]
     public function deleteTreatment(Request $request, Treatment $treatment, EntityManagerInterface $em): Response
     {
         //le traitement doit appartenir au patient connecté
@@ -101,11 +101,11 @@ final class HealthController extends AbstractController
             $this->addFlash('success', 'Traitement supprimé');
         }
 
-        return $this->redirectToRoute('panel_health');
+        return $this->redirectToRoute('panel_patient_health');
     }
 
     //Suppression d'un Contact depuis la modale de confirmation
-    #[Route('/health/contact/{id}/delete', name: 'panel_contact_delete', methods: ['POST'])]
+    #[Route('/health/contact/{id}/delete', name: 'panel_patient_contact_delete', methods: ['POST'])]
     public function deleteContact(Request $request, Contact $contact, EntityManagerInterface $em): Response
     {
         //le traitement doit appartenir au patient connecté
@@ -119,6 +119,6 @@ final class HealthController extends AbstractController
             $this->addFlash('success', 'Contact supprimé');
         }
 
-        return $this->redirectToRoute('panel_health');
+        return $this->redirectToRoute('panel_patient_health');
     }
 }

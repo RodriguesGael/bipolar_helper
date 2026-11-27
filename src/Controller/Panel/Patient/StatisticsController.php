@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Panel;
+namespace App\Controller\Panel\Patient;
 
 use App\Repository\MoodRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -10,11 +10,11 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
 
-#[Route('/panel')]
+#[Route('/panel/patient')]
 
 final class StatisticsController extends AbstractController
 {
-    #[Route('/statistics/{year}/{month}', name: 'panel_statistics', requirements: ['year' => '\d{4}', 'month' => '0?[1-9]|1[0-2]'])]
+    #[Route('/statistics/{year}/{month}', name: 'panel_patient_statistics', requirements: ['year' => '\d{4}', 'month' => '0?[1-9]|1[0-2]'])]
 
     public function index(Request $request, ChartBuilderInterface $chartBuilder, MoodRepository $moodRepository, ?int $year = null, ?int $month = null): Response
     {
@@ -22,7 +22,7 @@ final class StatisticsController extends AbstractController
         $monthQuery = $request->query->get('month');
         $yearQuery = $request->query->get('year');
         if ($monthQuery != null && $yearQuery != null ) {
-            return $this->redirectToRoute('panel_statistics', ['year' => $yearQuery, 'month' => $monthQuery]);
+            return $this->redirectToRoute('panel_patient_statistics', ['year' => $yearQuery, 'month' => $monthQuery]);
         }
         //Donnée pour la vue 
         $actualDate = new \DateTimeImmutable();
@@ -134,7 +134,7 @@ final class StatisticsController extends AbstractController
         if (empty($moods)) {
             $noData = true;
         }
-        return $this->render('panel/statistics/index.html.twig', [
+        return $this->render('panel/patient/statistics/index.html.twig', [
             'noData' => $noData,
             'pieChart' => $pieChart,
             'lineChart' => $lineChart,
