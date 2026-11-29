@@ -9,8 +9,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/panel/patient')]
+#[IsGranted('ROLE_PATIENT')]
 
 final class StatisticsController extends AbstractController
 {
@@ -21,7 +23,7 @@ final class StatisticsController extends AbstractController
         //Si le formulaire pour allez a une date précise est envoyé :
         $monthQuery = $request->query->get('month');
         $yearQuery = $request->query->get('year');
-        if ($monthQuery != null && $yearQuery != null ) {
+        if ($monthQuery != null && $yearQuery != null) {
             return $this->redirectToRoute('panel_patient_statistics', ['year' => $yearQuery, 'month' => $monthQuery]);
         }
         //Donnée pour la vue 

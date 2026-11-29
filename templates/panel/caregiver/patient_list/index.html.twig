@@ -1,0 +1,77 @@
+{% extends 'panel/caregiver/panel_base.html.twig' %}
+
+{% block title %}Panneau-Patients{% endblock %}
+{% block panelNav %}
+
+{% endblock %}
+{% block panelContent %}
+
+    <div class="container-fluid mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="m-0">Mes patients suivis</h2>
+            <button
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#accessModal"
+            >Faire une nouvelle demande d'accès</button>
+        </div>
+        {% if patients is empty %}
+            <p class="text-center text-body-secondary">Aucun patient suivi</p>
+        {% else %}
+            <div class="row g-3">
+                {# patients contient des Access, le patient est dans access.patient #}
+                {% for access in patients %}
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <h3 class="card-title fs-5 m-0">{{ access.patient.firstname }} {{ access.patient.lastname }}</h3>
+                                    {# badge selon le statut de la demande #}
+                                    {% if access.status == 'accepted' %}
+                                        <span class="badge text-bg-success"><i class="fa-solid fa-check"></i> Accès autorisé</span>
+                                    {% elseif access.status == 'refused' %}
+                                        <span class="badge text-bg-danger"><i class="fa-solid fa-xmark"></i> Accès refusé</span>
+                                    {% else %}
+                                        <span class="badge text-bg-warning"><i class="fa-solid fa-hourglass-half"></i> En attente</span>
+                                    {% endif %}
+                                </div>
+                                <p class="card-text mb-1"><span class="fw-semibold">Email :</span> {{ access.patient.email }}</p>
+                            </div>
+                            {# boutons a remplacer par les icones #}
+                            <div class="card-footer bg-transparent border-0 text-end">
+                                {# stats et traitement seulement si le patient a accepté #}
+                                {% if access.status == 'accepted' %}
+                                    <a href="#" class="btn btn-outline-primary btn-sm" aria-label="Statistiques du patient">Stats</a>
+                                    <a href="#" class="btn btn-outline-secondary btn-sm" aria-label="Traitements du patient">Traitement</a>
+                                {% endif %}
+                                <button class="btn btn-outline-danger btn-sm" aria-label="Retirer le patient">Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Modal demande d'accès -->
+    <div class="modal fade" id="accessModal" tabindex="-1" aria-labelledby="accessModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                {{ form_start(accessForm) }}
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="accessModalLabel">Nouvelle demande d'accès</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-body-secondary">Le patient devra accepter la demande avant que vous puissiez voir ses informations.</p>
+                    {{ form_row(accessForm.email) }}
+                </div>
+                <div class="modal-footer">
+                    {{ form_widget(accessForm.submit) }}
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                </div>
+                {{ form_end(accessForm) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

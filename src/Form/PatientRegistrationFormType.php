@@ -44,7 +44,7 @@ class PatientRegistrationFormType extends AbstractType
                     'attr' => ['autocomplete' => 'new-password']
                 ],
                 'second_options' => [
-                    'label' => 'Confirmer Mot de passe',
+                    'label' => 'Confirmer votre mot de passe',
                     'attr' => ['autocomplete' => 'new-password']
                 ],
                 'constraints' => [
