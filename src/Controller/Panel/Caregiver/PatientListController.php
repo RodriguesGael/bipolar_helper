@@ -62,4 +62,21 @@ final class PatientListController extends AbstractController
             'accessForm' => $form
         ]);
     }
+
+    #[Route('/patientList/access/{id}/delete', name: 'panel_caregiver_access_delete', methods: ['POST'])]
+    public function deleteAccess(Request $request, Access $access, EntityManagerInterface $em): Response
+    {
+        // le soignant ne peut supprimer que ses propres accès
+        if ($access->getCaregiver() !== $this->getUser()) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if ($this->isCsrfTokenValid('delete_access' . $access->getId(), $request->getPayload()->getString('_token'))) {
+            $em->remove($access);
+            $em->flush();
+            $this->addFlash('success', 'Patient retiré de la liste');
+        }
+
+        return $this->redirectToRoute('panel_caregiver_patient_list');
+    }
 }

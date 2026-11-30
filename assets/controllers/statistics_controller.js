@@ -17,5 +17,21 @@ export default class extends Controller {
             borderColor: (ctx) => (ctx.p0.skip || ctx.p1.skip) ? 'rgb(180, 180, 180)' : undefined,
             borderDash: (ctx) => (ctx.p0.skip || ctx.p1.skip) ? [6, 6] : undefined,
         };
+
+        //points plus gros les jours avec un commentaire
+        const dataset = event.detail.config.data.datasets[0]
+        dataset.pointRadius = (ctx) => dataset.comments[ctx.dataIndex] ? 6 : 3
+
+        //ajoute le commentaire du jour sous la valeur dans le tooltip
+        event.detail.config.options.plugins = event.detail.config.options.plugins ?? {};
+        event.detail.config.options.plugins.tooltip = {
+            callbacks: {
+                //rien si pas de commentaire, sinon on préfixe
+                afterLabel: (context) => {
+                    const comment = context.dataset.comments[context.dataIndex]
+                    return comment ? 'Commentaire : ' + comment : ''
+                },
+            },
+        };
     }
 }

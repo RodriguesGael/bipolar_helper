@@ -6,7 +6,7 @@
 {% endblock %}
 {% block panelContent %}
 
-    <div class="container-fluid mt-4">
+    <div class="container-fluid mt-4" data-controller="confirm">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="m-0">Mes patients suivis</h2>
             <button
@@ -41,16 +41,51 @@
                             <div class="card-footer bg-transparent border-0 text-end">
                                 {# stats et traitement seulement si le patient a accepté #}
                                 {% if access.status == 'accepted' %}
-                                    <a href="#" class="btn btn-outline-primary btn-sm" aria-label="Statistiques du patient">Stats</a>
+                                    <a href="{{ path('panel_caregiver_statistics', {id: access.patient.id}) }}" class="btn btn-outline-primary btn-sm" aria-label="Statistiques du patient">Stats</a>
                                     <a href="#" class="btn btn-outline-secondary btn-sm" aria-label="Traitements du patient">Traitement</a>
                                 {% endif %}
-                                <button class="btn btn-outline-danger btn-sm" aria-label="Retirer le patient">Supprimer</button>
+                                {# data- lus par confirm_controller.js pour remplir la modale #}
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-danger btn-sm"
+                                    aria-label="Retirer le patient"
+                                    data-action="click->confirm#open"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmModal"
+                                    data-url="{{ path('panel_caregiver_access_delete', {id: access.id}) }}"
+                                    data-token="{{ csrf_token('delete_access' ~ access.id) }}"
+                                    data-message="{{ access.patient.firstname }} {{ access.patient.lastname }} sera retiré de votre liste."
+                                    data-label="Supprimer"
+                                >Supprimer</button>
                             </div>
                         </div>
                     </div>
                 {% endfor %}
             </div>
         {% endif %}
+
+        <!-- Modal confirmation suppression -->
+        <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    {# action et token remplis en JS selon l'accès cliqué #}
+                    <form id="confirmForm" method="post">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="confirmModalLabel">Êtes-vous sûr ?</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="m-0" id="confirmMessage"></p>
+                        </div>
+                        <div class="modal-footer">
+                            <input type="hidden" name="_token" id="confirmToken">
+                            <button type="submit" class="btn btn-danger" id="confirmSubmit">Confirmer</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Modal demande d'accès -->

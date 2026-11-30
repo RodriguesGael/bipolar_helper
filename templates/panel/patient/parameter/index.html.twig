@@ -6,7 +6,7 @@
 {% endblock %}
 {% block panelContent %}
 
-    <div class="container-fluid mt-4">
+    <div class="container-fluid mt-4" data-controller="confirm">
         <h2 class="mb-3"><i class="fa-solid fa-briefcase-medical"></i> Accès soignants</h2>
 
         {# Demandes en attente ------------------------------------------ #}
@@ -32,10 +32,18 @@
                                     <input type="hidden" name="_token" value="{{ csrf_token('access' ~ access.id) }}">
                                     <button type="submit" class="btn btn-outline-success btn-sm"><i class="fa-solid fa-check"></i> Accepter</button>
                                 </form>
-                                <form method="post" action="{{ path('panel_patient_access_refuse', {id: access.id}) }}">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('access' ~ access.id) }}">
-                                    <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-xmark"></i> Refuser</button>
-                                </form>
+                                {# data- lus par confirm_controller.js pour remplir la modale #}
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-danger btn-sm"
+                                    data-action="click->confirm#open"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmModal"
+                                    data-url="{{ path('panel_patient_access_refuse', {id: access.id}) }}"
+                                    data-token="{{ csrf_token('access' ~ access.id) }}"
+                                    data-message="La demande d'accès du Dr {{ access.caregiver.lastname }} sera refusée."
+                                    data-label="Refuser"
+                                ><i class="fa-solid fa-xmark"></i> Refuser</button>
                             </div>
                         </div>
                     </div>
@@ -61,15 +69,45 @@
                                 <p class="card-text mb-1"><span class="fw-semibold">Lieu d'exercice :</span> {{ access.caregiver.workplace }}</p>
                             </div>
                             <div class="card-footer bg-transparent border-0 text-end">
-                                <form method="post" action="{{ path('panel_patient_access_refuse', {id: access.id}) }}">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('access' ~ access.id) }}">
-                                    <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-ban"></i> Révoquer l'accès</button>
-                                </form>
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-danger btn-sm"
+                                    data-action="click->confirm#open"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmModal"
+                                    data-url="{{ path('panel_patient_access_refuse', {id: access.id}) }}"
+                                    data-token="{{ csrf_token('access' ~ access.id) }}"
+                                    data-message="Le Dr {{ access.caregiver.lastname }} n'aura plus accès à vos données."
+                                    data-label="Révoquer"
+                                ><i class="fa-solid fa-ban"></i> Révoquer l'accès</button>
                             </div>
                         </div>
                     </div>
                 {% endfor %}
             </div>
         {% endif %}
+
+        <!-- Modal confirmation refus / révocation -->
+        <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    {# action et token remplis en JS selon l'accès cliqué #}
+                    <form id="confirmForm" method="post">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="confirmModalLabel">Êtes-vous sûr ?</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="m-0" id="confirmMessage"></p>
+                        </div>
+                        <div class="modal-footer">
+                            <input type="hidden" name="_token" id="confirmToken">
+                            <button type="submit" class="btn btn-danger" id="confirmSubmit">Confirmer</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 {% endblock %}
