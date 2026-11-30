@@ -1,0 +1,28 @@
+{# charts d'humeur, partagés entre le panel patient et le panel soignant #}
+<div class="mt-4 container-fluid">
+    {% if noData %}
+        <p class="fs-2 mt-5 text-center">Aucune donnée pour ce mois ci </p>
+    {% else %}
+        <div class="m-2">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title text-center">Humeur sur le mois</h3>
+                    <div class="position-relative chart-container">
+                        {{ render_chart(lineChart, {'data-controller': 'statistics'}) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-2">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title text-center">Répartition de l'humeur </h3>
+                    <div class="position-relative chart-container">
+                        {{ render_chart(pieChart) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>

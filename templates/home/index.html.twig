@@ -5,6 +5,13 @@
 {% block body %}
 
     <div class="container">
+        {# boutons de debug #}
+            <div class="d-flex justify-content-center gap-2 mt-3">
+                <a href="{{ path('debug_login_patient') }}" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-bug"></i> Connexion patient</a>
+                <a href="{{ path('debug_login_caregiver') }}" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-bug"></i> Connexion soignant</a>
+            </div>
+        
+
         {# Card présentation #}
         <div class="row justify-content-center mt-3">
             <div class="card col-12 col-lg-8">
@@ -26,7 +33,7 @@
                         <p class="card-text fs-5">Inscrivez vous ici Lorem ipsum dolor sit amet consectetur adipisicing elit.
                             Ea ut fuga deleniti aliquam deserunt. Quae expedita ex esse, ratione, dignissimos commodi, placeat blanditiis nisi dolor quibusdam distinctio
                             suscipit aliquam ducimus?</p>
-                        <a href="#{# {{ path('register_caregiver') }} #}" class="btn btn-info btn-lg card-link">Inscription Soignant</a>
+                        <a href="{{ path('register_caregiver') }} " class="btn btn-info btn-lg card-link">Inscription Soignant</a>
                     </div>
                 </div>
             </div>

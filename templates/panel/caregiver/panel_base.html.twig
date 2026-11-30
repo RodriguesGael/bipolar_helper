@@ -1,0 +1,36 @@
+{# Pour gérer les liens actifs grace a l'attribut route #}
+{% set route = app.request.attributes.get('_route') %} 
+
+{% extends 'base.html.twig' %}
+{% block body %}
+    <div class="d-flex h-100">
+        {# Sidebar #}
+        <div class="d-none d-lg-flex flex-column flex-shrink-0 p-3 bg-light" style="width: 230px;">
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item">
+                    <a
+                        href="{{ path('panel_caregiver_patient_list') }}"
+                        class="nav-link {{ route == 'panel_caregiver_patient_list' ? 'active' : 'link-dark' }}"
+                        {{ route == 'panel_caregiver_patient_list' ? 'aria-current="page"' }}
+                    >Liste des patient</a>
+                </li>
+                <li>
+                    <a
+                        href="#{# {{ path('panel_caregiver_parameter') }} #}"
+                        class="nav-link {{ route == 'panel_caregiver_parameter' ? 'active' : 'link-dark' }}"
+                        {{ route == 'panel_caregiver_parameter' ? 'aria-current="page"' }}
+                    >Paramètres du profil</a>
+                </li>
+            </ul>
+        </div>
+        {# Contenue panneau #}
+        <div class="flex-grow-1 panel-content">{# flex grow pour que la nav et le pannel prennent toutes leurs places #}
+            {# nav Pannel #}
+            <nav class="navbar bg-body-tertiary">
+                {% block panelNav %}{% endblock %}
+            </nav>
+
+            {% block panelContent %} {% endblock %}
+        </div>
+    </div>
+{% endblock %}

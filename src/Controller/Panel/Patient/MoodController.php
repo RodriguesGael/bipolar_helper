@@ -10,8 +10,10 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/panel/patient')]
+#[IsGranted('ROLE_PATIENT')]
 final class MoodController extends AbstractController
 {
     #[Route('/mood/{year}/{month}', name: 'panel_patient_mood', requirements: ['year' => '\d{4}', 'month' => '0?[1-9]|1[0-2]'])]
