@@ -33,11 +33,11 @@ class MoodType extends AbstractType
                 ],
             ])
             ->add('comment', TextareaType::class, [
-                'label' => 'Commentaire (150 caractères maximum)',
+                'label' => 'Commentaire (80 caractères maximum)',
                 'required' => false,
                 'attr' => [
                     'class' => 'mood-comment',
-                    'maxlength' => 150,
+                    'maxlength' => 80,
                     'data-action'=> "input->calendar#characterLeft",
                 ]
             ])

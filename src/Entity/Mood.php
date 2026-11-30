@@ -25,8 +25,8 @@ class Mood
     #[ORM\Column(type: Types::SMALLINT)]
     private ?int $value = null;
 
-    #[Assert\Length(max: 150, maxMessage: 'Le commentaire ne peut pas dépasser {{ limit }} caractères')]
-    #[ORM\Column(length: 150, nullable: true)]
+    #[Assert\Length(max: 80, maxMessage: 'Le commentaire ne peut pas dépasser {{ limit }} caractères')]
+    #[ORM\Column(length: 80, nullable: true)]
     private ?string $comment = null;
 
     #[ORM\ManyToOne(inversedBy: 'moods')]
