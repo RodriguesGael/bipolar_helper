@@ -39,15 +39,6 @@ CREATE TABLE mood (
   PRIMARY KEY (id)
 );
 
-CREATE TABLE appointment (
-  id INT NOT NULL AUTO_INCREMENT,
-  scheduled_at DATETIME NOT NULL,
-  caregiver VARCHAR(255) NOT NULL,
-  address VARCHAR(255) NOT NULL,
-  id_patient INT NOT NULL,
-  PRIMARY KEY (id)
-);
-
 CREATE TABLE contact (
   id INT NOT NULL AUTO_INCREMENT,
   lastname VARCHAR(255) NOT NULL,
@@ -68,8 +59,6 @@ CREATE TABLE access (
 ALTER TABLE treatment ADD CONSTRAINT fk_treatment_patient FOREIGN KEY (id_patient) REFERENCES patient(id) ON UPDATE NO ACTION ON DELETE NO ACTION;
 
 ALTER TABLE mood ADD CONSTRAINT fk_mood_patient FOREIGN KEY (id_patient) REFERENCES patient(id) ON UPDATE NO ACTION ON DELETE NO ACTION;
-
-ALTER TABLE appointment ADD CONSTRAINT fk_appointment_patient FOREIGN KEY (id_patient) REFERENCES patient(id) ON UPDATE NO ACTION ON DELETE NO ACTION;
 
 ALTER TABLE contact ADD CONSTRAINT fk_contact_patient FOREIGN KEY (id_patient) REFERENCES patient(id) ON UPDATE NO ACTION ON DELETE NO ACTION;
 

@@ -53,11 +53,7 @@ class Patient implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Mood::class, mappedBy: 'patient', orphanRemoval: true)]
     private Collection $moods;
 
-    /**
-     * @var Collection<int, Appointment>
-     */
-    #[ORM\OneToMany(targetEntity: Appointment::class, mappedBy: 'patient', orphanRemoval: true)]
-    private Collection $appointments;
+
 
     /**
      * @var Collection<int, Contact>
@@ -75,7 +71,7 @@ class Patient implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->treatments = new ArrayCollection();
         $this->moods = new ArrayCollection();
-        $this->appointments = new ArrayCollection();
+
         $this->contacts = new ArrayCollection();
         $this->accesses = new ArrayCollection();
     }
@@ -234,36 +230,6 @@ class Patient implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($mood->getPatient() === $this) {
                 $mood->setPatient(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Appointment>
-     */
-    public function getAppointments(): Collection
-    {
-        return $this->appointments;
-    }
-
-    public function addAppointment(Appointment $appointment): static
-    {
-        if (!$this->appointments->contains($appointment)) {
-            $this->appointments->add($appointment);
-            $appointment->setPatient($this);
-        }
-
-        return $this;
-    }
-
-    public function removeAppointment(Appointment $appointment): static
-    {
-        if ($this->appointments->removeElement($appointment)) {
-            // set the owning side to null (unless already changed)
-            if ($appointment->getPatient() === $this) {
-                $appointment->setPatient(null);
             }
         }
 

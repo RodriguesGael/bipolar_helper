@@ -21,7 +21,8 @@ final class PatientListController extends AbstractController
     #[Route('/patientList', name: 'panel_caregiver_patient_list')]
     public function index(AccessRepository $accessRepository, PatientRepository $patientRepository, EntityManagerInterface $em, Request $request): Response
     {
-        $patients = $accessRepository->findAllByCaregiver($this->getUser());
+
+        $accesses = $accessRepository->findAllByCaregiver($this->getUser());
         $access = new Access();
         $form = $this->createForm(AccessFormType::class, $access);
         $form->handleRequest($request);
@@ -58,7 +59,7 @@ final class PatientListController extends AbstractController
         }
 
         return $this->render('panel/caregiver/patient_list/index.html.twig', [
-            'patients' => $patients,
+            'accesses' => $accesses,//itérer sur tout les accés lié au soignant
             'accessForm' => $form
         ]);
     }
