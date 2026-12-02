@@ -1,9 +1,125 @@
-{% extends 'panel/patient/panel_base.html.twig' %}
+{% extends 'panel/caregiver/panel_base.html.twig' %}
 
 {% block title %}Panneau-Paramètres{% endblock %}
 {% block panelNav %}
-    <p>Pannel Nav</p>
+
 {% endblock %}
 {% block panelContent %}
-    <p>Panneau paramètres</p>
+
+    <div class="container-fluid mt-4">
+        {# Identité ------------------------------------------ #}
+        <div class="d-flex align-items-center mb-3">
+            <h2 class="me-2"><i class="fa-solid fa-address-card"></i> Identité</h2>
+        </div>
+        <div class="card d-inline-flex mb-4 me-2">
+            <div class="card-body d-flex flex-wrap gap-4">
+                <p class="card-text m-0"><span class="fw-semibold">Nom :</span> {{ app.user.lastname }}</p>
+                <p class="card-text m-0"><span class="fw-semibold">Prénom :</span> {{ app.user.firstname }}</p>
+                <p class="card-text m-0"><span class="fw-semibold">Spécialité :</span> {{ app.user.speciality }}</p>
+                <p class="card-text m-0"><span class="fw-semibold">Lieu d'exercice :</span> {{ app.user.workplace }}</p>
+            </div>
+        </div>
+        <button
+            type="button"
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#profileModal"
+        >Modifier</button>
+        <hr>
+        {# Contact ------------------------------------------ #}
+        <div class="d-flex align-items-center mb-3">
+            <h2 class="me-2"><i class="fa-solid fa-envelope"></i> Contact</h2>
+        </div>
+        <div class="card d-inline-flex mb-4 me-2">
+            <div class="card-body d-flex flex-wrap gap-4">
+                <p class="card-text m-0"><span class="fw-semibold">Adresse Email :</span> {{ app.user.email }}</p>
+            </div>
+        </div>
+        <hr>
+        {# Compte ------------------------------------------ #}
+        <div class="d-flex align-items-center mb-3">
+            <h2 class="me-2"><i class="fa-solid fa-circle-user"></i> Compte</h2>
+        </div>
+        <div class="d-flex flex-column align-items-start gap-2 mb-5">
+            <button
+                type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#changePasswordModal"
+            >Modifier le mot de passe</button>
+            <button
+                type="button"
+                class="btn btn-danger mt-5"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteAccountModal"
+            >Supprimer mon compte et mes données <strong class="text-decoration-underline">définitivement</strong>
+            </button>
+        </div>
+
+        <!-- Modal Formulaire identité -->
+        <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    {{ form_start(profileForm) }}
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="profileModalLabel">Profil Utilisateur</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                    </div>
+                    <div class="modal-body">
+                        {{ form_row(profileForm.lastname) }}
+                        {{ form_row(profileForm.firstname) }}
+                        {{ form_row(profileForm.speciality) }}
+                        {{ form_row(profileForm.workplace) }}
+                    </div>
+                    <div class="modal-footer">
+                        {{ form_widget(profileForm.submit) }}
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    </div>
+                    {{ form_end(profileForm) }}
+                </div>
+            </div>
+        </div>
+        <!-- Modal Modifier mot de passe -->
+        <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    {{ form_start(changePasswordForm) }}
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="changePasswordLabel">Modifier le mot de passe</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                    </div>
+                    <div class="modal-body">
+                        {{ form_row(changePasswordForm.password) }}
+                        {{ form_row(changePasswordForm.plainPassword) }}
+                    </div>
+                    <div class="modal-footer">
+                        {{ form_widget(changePasswordForm.submit) }}
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    </div>
+                    {{ form_end(changePasswordForm) }}
+                </div>
+            </div>
+        </div>
+        <!-- Modal Formulaire Suppression du compte -->
+        <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    {{ form_start(deleteAccountForm) }}
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="deleteAccountLabel">Suppression de compte</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Cette action est <strong>définitive</strong>, vos accès aux données de vos patients seront supprimés. Tapez votre mot de passe pour confirmer cette action</p>
+                        {{ form_row(deleteAccountForm.password) }}
+                    </div>
+                    <div class="modal-footer">
+                        {{ form_widget(deleteAccountForm.submit) }}
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    </div>
+                    {{ form_end(deleteAccountForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
