@@ -24,6 +24,7 @@ final class ParameterController extends AbstractController
     #[Route('/parameter', name: 'panel_patient_parameter')]
     public function index(AccessRepository $accessRepository, UserPasswordHasherInterface $userPasswordHasher, Security $security, EntityManagerInterface $em, Request $request): Response
     {
+        /** @var Patient $user */ //Evite erreur IDE 
         $user = $this->getUser();
         $pendingAccesses = $accessRepository->findBy(['patient' => $user, 'status' => 'pending']);
         $acceptedAccesses = $accessRepository->findBy(['patient' => $user, 'status' => 'accepted']);
@@ -41,7 +42,6 @@ final class ParameterController extends AbstractController
         if ($changePasswordForm->isSubmitted() && $changePasswordForm->isValid()) {
             $plainPassword = $changePasswordForm->get('plainPassword')->getData();
             // encode le nouveau mot de passe
-            /** @var Patient $user */ //Evite erreur IDE 
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
             $em->flush();
             //pour reconnecter le patient aprés modification
