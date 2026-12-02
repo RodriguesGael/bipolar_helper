@@ -12,7 +12,7 @@ export default class extends Controller {
     // avant la création du graph
     _onPreConnect(event) {
         //option pour griser les pointillé de la lineChart si une donnée dans le mois n'est pas remplie
-        //Obligé de passer par du js car chartJs a besoind d'une fonction pour faire sa 
+        //Obligé de passer par du js car chartJs a besoin d'une fonction pour faire sa 
         event.detail.config.data.datasets[0].segment = {
             borderColor: (ctx) => (ctx.p0.skip || ctx.p1.skip) ? 'rgb(180, 180, 180)' : undefined,
             borderDash: (ctx) => (ctx.p0.skip || ctx.p1.skip) ? [6, 6] : undefined,
@@ -26,7 +26,7 @@ export default class extends Controller {
         event.detail.config.options.plugins = event.detail.config.options.plugins ?? {};
         event.detail.config.options.plugins.tooltip = {
             callbacks: {
-                //rien si pas de commentaire, sinon on préfixe
+                //pour rajouter un label au commentaire si il y en a un, sinon rien
                 afterLabel: (context) => {
                     const comment = context.dataset.comments[context.dataIndex]
                     return comment ? 'Commentaire : ' + comment : ''
