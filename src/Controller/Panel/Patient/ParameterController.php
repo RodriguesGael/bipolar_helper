@@ -45,7 +45,7 @@ final class ParameterController extends AbstractController
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
             $em->flush();
             //pour reconnecter le patient aprés modification
-            $security->login($user,'form_login','main');
+            $security->login($user, 'form_login', 'main');
             $this->addFlash('success', 'Mot de passe mis à jour');
             return $this->redirectToRoute('panel_patient_parameter');
         }

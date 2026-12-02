@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Patient;
-use App\Form\PatientRegistrationFormType;
+use App\Form\PatientRegistrationType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -19,7 +19,7 @@ class PatientRegistrationController extends AbstractController
     public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher,Security $security, EntityManagerInterface $entityManager): Response
     {
         $user = new Patient();
-        $form = $this->createForm(PatientRegistrationFormType::class, $user);
+        $form = $this->createForm(PatientRegistrationType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

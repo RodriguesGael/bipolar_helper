@@ -40,11 +40,11 @@ class ChangePasswordType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank(
-                        message: 'Veuillez rentrer un mot de passe',
+                        message: 'Veuillez saisir un mot de passe',
                     ),
                     new Length(
                         min: 6,
-                        minMessage: 'Votre mot de passe devrait être d\'au moins {{ limit }} caractères',
+                        minMessage: 'Votre mot de passe doit faire au moins {{ limit }} caractères',
                         // max length allowed by Symfony for security reasons
                         max: 4096,
                     ),

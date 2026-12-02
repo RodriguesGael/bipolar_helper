@@ -9,24 +9,35 @@ use Doctrine\Common\Collections\Collection;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: CaregiverRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
-#[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
+#[UniqueEntity(fields: ['email'], message: 'Il existe déjà un compte avec cette adresse mail')]
 class Caregiver implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    public const ROLES = ['ROLE_CAREGIVER', 'ROLE_USER'];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
+    #[Assert\Length(
+        max: 180,
+        maxMessage: 'Votre adresse mail ne peut pas dépasser {{ limit }} caractères',
+    )]
+    #[Assert\Email(message: "L'adresse mail n'est pas valide")]
+    #[Assert\NotBlank(message: 'Veuillez renseigner une adresse mail')]
     private ?string $email = null;
 
     /**
      * @var list<string> The user roles
      */
     #[ORM\Column]
+    #[Assert\Choice(choices: Caregiver::ROLES, multiple: true, multipleMessage: 'Rôle invalide, veuillez contacter un administrateur')]
     private array $roles = [];
 
     /**
@@ -36,15 +47,43 @@ class Caregiver implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez renseigner votre prénom')]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Votre prénom doit faire au moins {{ limit }} caractères',
+        maxMessage: 'Votre prénom ne peut pas dépasser {{ limit }} caractères',
+    )]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez renseigner votre nom')]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Votre nom doit faire au moins {{ limit }} caractères',
+        maxMessage: 'Votre nom ne peut pas dépasser {{ limit }} caractères',
+    )]
     private ?string $lastname = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez renseigner votre spécialité')]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Votre spécialité doit faire au moins {{ limit }} caractères',
+        maxMessage: 'Votre spécialité ne peut pas dépasser {{ limit }} caractères',
+    )]
     private ?string $speciality = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Veuillez renseigner votre lieu d'exercice")]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: "Votre lieu d'exercice doit faire au moins {{ limit }} caractères",
+        maxMessage: "Votre lieu d'exercice ne peut pas dépasser {{ limit }} caractères",
+    )]
     private ?string $workplace = null;
     /**
      * @var Collection<int, Access>

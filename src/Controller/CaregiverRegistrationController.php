@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Caregiver;
-use App\Form\CaregiverRegistrationFormType;
+use App\Form\CaregiverRegistrationType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -19,7 +19,7 @@ class CaregiverRegistrationController extends AbstractController
     public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, Security $security, EntityManagerInterface $entityManager): Response
     {
         $user = new Caregiver();
-        $form = $this->createForm(CaregiverRegistrationFormType::class, $user);
+        $form = $this->createForm(CaregiverRegistrationType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

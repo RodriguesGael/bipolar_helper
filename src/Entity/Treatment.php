@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\TreatmentRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TreatmentRepository::class)]
 class Treatment
@@ -15,15 +16,34 @@ class Treatment
     private ?int $id = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[Assert\NotNull(message: 'Veuillez renseigner la date de début')]
     private ?\DateTimeImmutable $startDate = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez renseigner le nom du médicament')]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Le nom du médicament doit faire au moins {{ limit }} caractères',
+        maxMessage: 'Le nom du médicament ne peut pas dépasser {{ limit }} caractères',
+    )]
     private ?string $medication = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez renseigner le moment de prise')]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Le moment de prise doit faire au moins {{ limit }} caractères',
+        maxMessage: 'Le moment de prise ne peut pas dépasser {{ limit }} caractères',
+    )]
     private ?string $intakeTime = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(
+        max: 255,
+        maxMessage: 'Le commentaire ne peut pas dépasser {{ limit }} caractères',
+    )]
     private ?string $comment = null;
 
     #[ORM\ManyToOne(inversedBy: 'treatments')]
