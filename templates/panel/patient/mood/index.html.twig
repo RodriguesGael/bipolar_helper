@@ -87,7 +87,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        {# me-auto pousse supprimer a gauche, loin de sauvegarder #}
+                        {# me-auto met supprimer a gauche, pour eviter les missclick #}
                         {{ form_widget(moodForm.delete, {attr: {class: 'btn-danger me-auto'}}) }}
                         {{ form_widget(moodForm.submit) }}
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>

@@ -24,20 +24,20 @@
                     </div>
                     <div class="offcanvas-body d-flex flex-column flex-lg-row justify-content-lg-end  justify-content-between gap-3">
                         <div class="d-flex flex-column flex-lg-row gap-3">
-                            {% if is_granted('ROLE_PATIENT')%}
+                            {% if is_granted('ROLE_PATIENT') %}
                                 <a href="{{ path('panel_patient_home') }}" class="btn btn-info">Panel</a>
-                                <a href="{{ path('logout') }}" class="btn btn-danger">logout</a>
+                                <a href="{{ path('logout') }}" class="btn btn-danger">Déconnexion</a>
                             {% elseif is_granted('ROLE_CAREGIVER') %}
                                 <a href="{{ path('panel_caregiver_home') }}" class="btn btn-info">Panel</a>
-                                <a href="{{ path('logout') }}" class="btn btn-danger">logout</a>
+                                <a href="{{ path('logout') }}" class="btn btn-danger">Déconnexion</a>
                             {% else %}
                                 <a href="{{ path('login') }}" class="btn btn-info">Connexion</a>
                                 <a href="{{ path('register_patient') }}" class="btn btn-info">Inscription</a>
                             {% endif %}
                         </div>
                         <div class="d-flex flex-column flex-lg-row gap-3">
-                            <a href="/contact" class="btn btn-info d-lg-none">Contacts</a>
-                            <a href="/mentionLegales" class="btn btn-info d-lg-none">Mentions légales</a>
+                            <a href="{{ path('legal_contact') }}" class="btn btn-info d-lg-none">Contacts</a>
+                            <a href="{{ path('legal_conditions') }}" class="btn btn-info d-lg-none">Mentions légales</a>
                         </div>
                     </div>
                 </div>

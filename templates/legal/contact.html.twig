@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block body %}
+    <div class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <h1 class="mb-4">Contact</h1>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia commodi quo maiores,
+                    reprehenderit numquam, dolorum molestias itaque sed facere voluptates hic eos dolor ducimus.
+                </p>
+
+                {# Moyens de contact #}
+                <div class="row g-3 mt-2">
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h2 class="h5 card-title"><i class="fa-solid fa-envelope"></i> Email</h2>
+                                <p class="card-text mb-1"><a href="mailto:contact@example.com">contact@example.com</a></p>
+                                <p class="card-text text-muted small">Lorem ipsum dolor sit amet, réponse sous 48h.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h2 class="h5 card-title"><i class="fa-solid fa-location-dot"></i> Adresse</h2>
+                                <p class="card-text mb-0">Lorem ipsum</p>
+                                <p class="card-text mb-0">12 rue Dolor Sit Amet</p>
+                                <p class="card-text">00000 Consectetur</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Urgence #}
+                <div class="alert alert-warning mt-4" role="alert">
+                    <h2 class="h5"><i class="fa-solid fa-triangle-exclamation"></i> En cas d'urgence</h2>
+                    <p class="mb-0">
+                        Cette application ne remplace pas un suivi médical. En cas d'urgence, appelez le <strong>15</strong>
+                        ou le <strong>112</strong>. Pour une détresse psychologique, le <strong>3114</strong> est joignable 24h/24.
+                    </p>
+                </div>
+
+                <h2 class="h4 mt-4">Questions fréquentes</h2>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem natus optio culpa, qui numquam
+                    voluptatum perspiciatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

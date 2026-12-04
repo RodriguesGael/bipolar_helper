@@ -14,7 +14,6 @@
         {# Contenue panneau #}
         <div class="flex-grow-1 panel-content">{# flex grow pour que la nav et le pannel prennent toutes leurs places #}
             {# nav Pannel #}
-            
             {% if block('panelNav')|trim is not empty %} {# Pour ne pas afficher de nav la ou elle ne sert pas #}
                 <nav class="navbar bg-body-tertiary">
                     {% block panelNav %}{% endblock %}
