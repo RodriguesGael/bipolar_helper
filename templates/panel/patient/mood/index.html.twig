@@ -36,16 +36,22 @@
                     {% endfor %}
                 {% endif %}
                 {# Cards pour chaque jour dans le mois #}
+                {% set today = 'now'|date('Y-m-d') %}
                 {% for i in 1..daysInMonth %}
+                    {# declaration du jour pour itérer sur la date voir si elle est futur ou non #}
+                    {% set day = askedDate|date('Y-m') ~ '-' ~ '%02d'|format(i) %}
                     <div
-                        style="cursor:pointer;"
-                        data-action="click->calendar#open"
-                        data-date="{{ askedDate|date('Y-m') }}-{{ '%02d'|format(i) }}"
+                        style="{{ day > today ? 'cursor:default' : 'cursor:pointer' }}"
+                        data-action="{{ day > today ? 'click->calendar#showFutureToast' : 'click->calendar#open' }}"
+                        data-date="{{ day }}"
                         data-has-mood="{{ moodsByDay[i] is defined ? '1' : '0' }}"
                         data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
                         data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
-                        class=" small card calendar-card calendar-cell px-0 {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
-                        data-bs-toggle="modal"
+                        class=" small card hvr-reveal calendar-card calendar-cell px-0 
+                        {{ day == today ? 'calendar-today' }}
+                        {{ day > today ? 'bg-body-secondary sweep-red' }} 
+                        {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
+                        data-bs-toggle="{{ day <= today ? 'modal' }}"
                         data-bs-target="#moodModal"
                     >
                         <div class="card-header p-0">{{ i }}</div>
@@ -55,7 +61,7 @@
                     </div>
                 {% endfor %}
             </div>
-        </div> 
+        </div>
 
         {# Modal: #}
         <!-- Modal -->
@@ -67,8 +73,6 @@
                         <h1 class="modal-title fs-5" id="moodModalLabel">Humeur du jour</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
                     </div>
-                    {# alerte afficher dynamiquement #}
-                    <div class="alert alert-danger m-0 d-none" role="alert" id="futurDayAlert">Impossible de remplir un jour futur</div>
                     <div class="modal-body">
                         {{ form_row(moodForm.day) }}
                         <div class="mb-3">
@@ -94,6 +98,24 @@
                     </div>
                     {{ form_end(moodForm) }}
                 </div>
+            </div>
+        </div>
+        {# toast clic sur une case futur #}
+        <div
+            class="toast text-bg-danger position-fixed z-3 top-0 mt-3 start-50 translate-middle-x"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+            data-calendar-target="futureToast"
+            data-bs-delay="3000"
+        >
+            <div class="d-flex">
+                <div class="toast-body">
+                    <p class="me-auto m-0">
+                        Impossible de remplir une date future
+                    </p>
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
             </div>
         </div>
     </div>

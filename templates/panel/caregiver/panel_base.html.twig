@@ -3,16 +3,24 @@
 {% block mainNav %}
     <li class="nav-item">
         <a
+            href="{{ path('panel_caregiver_home') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_caregiver_home' ? 'active bg-dark' : 'hvr-sweep-to-right sweep-dark link-dark' }}"
+            {{ route == 'panel_caregiver_home' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-house hvr-icon"></i> Accueil</a>
+    </li>
+    <li class="nav-item">
+        <a
             href="{{ path('panel_caregiver_patient_list') }}"
-            class="nav-link {{ route == 'panel_caregiver_patient_list' ? 'active' : 'link-dark' }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_caregiver_patient_list' ? 'active bg-success' : 'hvr-sweep-to-right sweep-green link-dark' }}"
             {{ route == 'panel_caregiver_patient_list' ? 'aria-current="page"' }}
-        >Liste des patients</a>
+        ><i class="fa-solid fa-user-doctor hvr-icon"></i> Liste des patients</a>
     </li>
     <li class="nav-item">
         <a
             href="{{ path('panel_caregiver_parameter') }}"
-            class="nav-link {{ route == 'panel_caregiver_parameter' ? 'active' : 'link-dark' }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_caregiver_parameter' ? 'active bg-secondary' : 'hvr-sweep-to-right sweep-grey link-dark' }}"
             {{ route == 'panel_caregiver_parameter' ? 'aria-current="page"' }}
-        >Paramètres du profil</a>
+        ><i class="fa-solid fa-gear hvr-icon"></i> Paramètres</a>
     </li>
+    
 {% endblock %}

@@ -1,32 +1,40 @@
 {% extends 'panel/panel_base.html.twig' %}
 
 {% block mainNav %}
+    
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_home') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_home' ? 'active bg-dark' : 'hvr-sweep-to-right sweep-dark link-dark' }}"
+            {{ route == 'panel_patient_home' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-house hvr-icon"></i> Accueil</a>
+    </li>
     <li class="nav-item">
         <a
             href="{{ path('panel_patient_mood') }}"
-            class="nav-link {{ route == 'panel_patient_mood' ? 'active' : 'link-dark' }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_mood' ? 'active bg-primary ' : 'hvr-sweep-to-right sweep-blue link-dark' }}"
             {{ route == 'panel_patient_mood' ? 'aria-current="page"' }}
-        >Calendrier d'humeur</a>
+        ><i class="fa-solid fa-calendar hvr-icon"></i> Calendrier d'humeur</a>
     </li>
     <li class="nav-item">
         <a
             href="{{ path('panel_patient_statistics') }}"
-            class="nav-link {{ route == 'panel_patient_statistics' ? 'active' : 'link-dark' }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_statistics' ? 'active bg-success' : 'hvr-sweep-to-right sweep-green link-dark' }}"
             {{ route == 'panel_patient_statistics' ? 'aria-current="page"' }}
-        >Statistiques</a>
+        ><i class="fa-solid fa-chart-simple hvr-icon"></i> Statistiques</a>
     </li>
     <li class="nav-item">
         <a
             href="{{ path('panel_patient_health') }}"
-            class="nav-link {{ route == 'panel_patient_health' ? 'active' : 'link-dark' }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_health' ? 'active bg-danger' : 'hvr-sweep-to-right sweep-red link-dark' }}"
             {{ route == 'panel_patient_health' ? 'aria-current="page"' }}
-        >Informations de santé</a>
+        ><i class="fa-solid fa-file-medical hvr-icon "></i> Informations de santé</a>
     </li>
     <li class="nav-item">
         <a
             href="{{ path('panel_patient_parameter') }}"
-            class="nav-link {{ route == 'panel_patient_parameter' ? 'active' : 'link-dark' }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_parameter' ? 'active bg-secondary' : 'hvr-sweep-to-right sweep-grey link-dark' }}"
             {{ route == 'panel_patient_parameter' ? 'aria-current="page"' }}
-        >Paramètres du profil</a>
+        ><i class="fa-solid fa-gear hvr-icon"></i> Paramètres du profil</a>
     </li>
 {% endblock %}

@@ -1,6 +1,14 @@
 import { Controller } from "@hotwired/stimulus"
+import { Toast } from "bootstrap"
 
 export default class extends Controller {
+    static targets = ['futureToast']
+
+    //Toast d'erreur au clic sur un jour futur, a la place de la modale
+    showFutureToast() {
+        Toast.getOrCreateInstance(this.futureToastTarget).show()
+    }
+
     //Affichage bouton supprimer du formulaire seulement si il est possible de supprimer
     toggleDeleteButton(hasMood) {
         const deleteButton = document.getElementById('mood_delete')
@@ -23,15 +31,6 @@ export default class extends Controller {
         const date = event.currentTarget.dataset.date
         const dateInput = document.getElementById('mood_day')//l'id est celui généré par symfony
         dateInput.value = date
-        //Affichage alert dans la modale si le jour est futur a aujourdhui
-        const today = new Date().toLocaleDateString('fr-CA')
-        if (event.currentTarget.dataset.date > today) {
-            document.getElementById('mood_submit').classList.add('d-none')
-            document.getElementById('futurDayAlert').classList.remove('d-none')
-        } else {
-            document.getElementById('mood_submit').classList.remove('d-none')
-            document.getElementById('futurDayAlert').classList.add('d-none')
-        }
 
         //remplissage champ valeur si pré éxistant
         const value = event.currentTarget.dataset.value

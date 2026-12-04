@@ -1,6 +1,192 @@
+:root {
+    /* primary */
+    --blue: 13, 110, 253;
+    /* success */
+    --green: 25, 135, 84;
+    /* danger */
+    --red: 220, 53, 69;
+    /* secondary */
+    --grey: 108, 117, 125;
+    --dark: 33, 37, 41;
+    --purple: 111, 66, 193;
+}
+
+.calendar-today {
+    outline: 3px solid rgb(var(--dark));
+    outline-offset: -3px;
+}
+
 /* permet au contenu du panneau de rétrécir sinon les charts bloquent le responsive */
 .panel-content {
     min-width: 0;
+}
+
+.panel-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+/* panel home card */
+.home-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .5rem 1rem rgba(var(--card-color), .3) !important;
+}
+
+.card-blue {
+    --card-color: var(--blue);
+}
+
+.card-green {
+    --card-color: var(--green);
+}
+
+.card-red {
+    --card-color: var(--red);
+}
+
+.card-grey {
+    --card-color: var(--grey);
+}
+
+/* Sweep To Right */
+.hvr-sweep-to-right {
+    display: block;
+    /* block pour garder toute la largeur du nav-link */
+    vertical-align: middle;
+    -webkit-transform: perspective(1px) translateZ(0);
+    transform: perspective(1px) translateZ(0);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+    position: relative;
+    -webkit-transition-property: color;
+    transition-property: color;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+}
+
+.hvr-sweep-to-right:before {
+    border-radius: inherit;
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgb(var(--sweep-color, var(--blue)));
+    -webkit-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transform-origin: 0 50%;
+    transform-origin: 0 50%;
+    -webkit-transition-property: transform;
+    transition-property: transform;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+}
+
+.hvr-sweep-to-right:hover,
+.hvr-sweep-to-right:focus,
+.hvr-sweep-to-right:active {
+    color: white !important;
+}
+
+.hvr-sweep-to-right:hover:before,
+.hvr-sweep-to-right:focus:before,
+.hvr-sweep-to-right:active:before {
+    -webkit-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.sweep-blue {
+    --sweep-color: var(--blue);
+}
+
+.sweep-green {
+    --sweep-color: var(--green);
+}
+
+.sweep-red {
+    --sweep-color: var(--red);
+}
+
+.sweep-grey {
+    --sweep-color: var(--grey);
+}
+
+.sweep-dark {
+    --sweep-color: var(--dark);
+}
+
+/* Icon Grow Rotate */
+.hvr-icon-grow-rotate {
+    vertical-align: middle;
+    -webkit-transform: perspective(1px) translateZ(0);
+    transform: perspective(1px) translateZ(0);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+}
+
+.hvr-icon-grow-rotate .hvr-icon {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -webkit-transition-property: transform;
+    transition-property: transform;
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+}
+
+.hvr-icon-grow-rotate:hover .hvr-icon,
+.hvr-icon-grow-rotate:focus .hvr-icon,
+.hvr-icon-grow-rotate:active .hvr-icon {
+    -webkit-transform: scale(1.2) rotate(12deg);
+    transform: scale(1.2) rotate(12deg);
+}
+
+/* Reveal */
+.hvr-reveal {
+    vertical-align: middle;
+    -webkit-transform: perspective(1px) translateZ(0);
+    transform: perspective(1px) translateZ(0);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+    position: relative;
+    overflow: hidden;
+}
+
+.hvr-reveal:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-color: rgb(var(--sweep-color, var(--blue)));
+    border-style: solid;
+    border-width: 0;
+    -webkit-transition-property: border-width;
+    transition-property: border-width;
+    -webkit-transition-duration: 0.1s;
+    transition-duration: 0.1s;
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+}
+
+.hvr-reveal:hover:before,
+.hvr-reveal:focus:before,
+.hvr-reveal:active:before {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+    border-width: 4px;
+    border-radius: inherit;
 }
 
 /* hauteur des charts */
@@ -13,6 +199,7 @@
         height: 400px;
     }
 }
+
 /* Empêche les cases de dépasser ou de s'élargir */
 .calendar-cell {
     flex: 0 0 calc(100% / 7);

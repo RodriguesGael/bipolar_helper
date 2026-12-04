@@ -6,6 +6,18 @@
     <div class="d-flex h-100">
         {# Sidebar #}
         <div class="d-none d-lg-flex flex-column flex-shrink-0 p-3 bg-light" style="width: 230px;">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <div class="rounded-circle bg-dark text-white d-flex justify-content-center align-items-center fw-semibold panel-avatar">
+                    {{ app.user.firstname|first|upper }}{{ app.user.lastname|first|upper }}
+                </div>
+                <div class="lh-sm">
+                    <p class="m-0 fw-semibold">{{ app.user.firstname|capitalize }} {{ app.user.lastname|capitalize }}</p>
+                    <span class="badge {{ is_granted('ROLE_CAREGIVER') ? 'text-bg-success' : 'text-bg-primary' }}">
+                        {{ is_granted('ROLE_CAREGIVER') ? 'Soignant' : 'Patient' }}
+                    </span>
+                </div>
+            </div>
+            <hr class="mt-0">
             <ul class="nav nav-pills flex-column mb-auto">
                 {# liens remplis par le panel patient / caregiver #}
                 {% block mainNav %}{% endblock %}
