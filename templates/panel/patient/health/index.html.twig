@@ -41,8 +41,17 @@
                                         <p class="card-text text-body-secondary">{{ treatment.comment }}</p>
                                     {% endif %}
                                 </div>
-                                <div class="card-footer bg-transparent border-0 text-end">
+                                <div class="card-footer bg-transparent border-0 text-end d-flex justify-content-between">
                                     {# data- lus par treatment_controller.js pour remplir la modale #}
+                                    <button
+                                        class="btn btn-outline-danger btn-sm"
+                                        aria-label="Supprimer le traitement"
+                                        data-action="click->treatment#confirmDelete"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteTreatmentModal"
+                                        data-url="{{ path('panel_patient_treatment_delete', {id: treatment.id}) }}"
+                                        data-medication="{{ treatment.medication }}"
+                                    ><i class="fa-solid fa-trash-can"></i>Supprimer</button>
                                     <button
                                         class="btn btn-outline-secondary btn-sm"
                                         aria-label="Modifier le traitement"
@@ -54,16 +63,7 @@
                                         data-medication="{{ treatment.medication }}"
                                         data-intake-time="{{ treatment.intakeTime }}"
                                         data-comment="{{ treatment.comment }}"
-                                    ><i class="fa-solid fa-pen"></i></button>
-                                    <button
-                                        class="btn btn-outline-danger btn-sm"
-                                        aria-label="Supprimer le traitement"
-                                        data-action="click->treatment#confirmDelete"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteTreatmentModal"
-                                        data-url="{{ path('panel_patient_treatment_delete', {id: treatment.id}) }}"
-                                        data-medication="{{ treatment.medication }}"
-                                    ><i class="fa-solid fa-trash-can"></i></button>
+                                    ><i class="fa-solid fa-pen me-1"></i>Éditer</button>
                                 </div>
                             </div>
                         </div>
@@ -103,20 +103,8 @@
                                             <p class="card-text mb-1"><span class="fw-semibold">Téléphone :</span> {{ contact.phone }}</p>
                                         {% endif %}
                                     </div>
-                                    <div class="card-footer bg-transparent border-0 text-end">
+                                    <div class="card-footer bg-transparent d-flex justify-content-between border-0 text-end">
                                         {# data- lu par contact_controller.js pour remplir la modale #}
-                                        <button
-                                            class="btn btn-outline-secondary btn-sm"
-                                            aria-label="Modifier le traitement"
-                                            data-action="click->contact#open"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#contactModal"
-                                            data-id="{{ contact.id }}"
-                                            data-lastname="{{ contact.lastname }}"
-                                            data-speciality="{{ contact.speciality }}"
-                                            data-email="{{ contact.email }}"
-                                            data-phone="{{ contact.phone }}"
-                                        ><i class="fa-solid fa-pen"></i></button>
                                         <button
                                             class="btn btn-outline-danger btn-sm"
                                             aria-label="Supprimer le traitement"
@@ -125,7 +113,19 @@
                                             data-bs-target="#deleteContactModal"
                                             data-url="{{ path('panel_patient_contact_delete', {id: contact.id}) }}"
                                             data-lastname="{{ contact.lastname }}"
-                                        ><i class="fa-solid fa-trash-can"></i></button>
+                                        ><i class="fa-solid fa-trash-can"></i>Supprimer</button>
+                                        <button
+                                            class="btn btn-outline-secondary btn-sm"
+                                            aria-label="Modifier le contact"
+                                            data-action="click->contact#open"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#contactModal"
+                                            data-id="{{ contact.id }}"
+                                            data-lastname="{{ contact.lastname }}"
+                                            data-speciality="{{ contact.speciality }}"
+                                            data-email="{{ contact.email }}"
+                                            data-phone="{{ contact.phone }}"
+                                        ><i class="fa-solid fa-pen me-1"></i>Éditer</button>
                                     </div>
                                 </div>
                             </div>
