@@ -1,12 +1,46 @@
 import { Controller } from "@hotwired/stimulus"
-import { Toast } from "bootstrap"
+import { Modal, Toast } from "bootstrap"
 
 export default class extends Controller {
-    static targets = ['futureToast']
+    static targets = ['futureToast', 'modal']
 
     //Toast d'erreur au clic sur un jour futur, a la place de la modale
     showFutureToast() {
+        this.closeAll()
         Toast.getOrCreateInstance(this.futureToastTarget).show()
+    }
+
+    //1er clic agrandit si texte coupé, sinon modale
+    showCard(event) {
+        const card = event.currentTarget
+
+        //contenu plus haut que la case = texte coupé
+        const textIsCut = card.scrollHeight > card.clientHeight
+
+        //pas de commentaire, texte entier ou déjà ouverte -> modale
+        if (card.dataset.comment === '' || !textIsCut || card.classList.contains('calendar-card-expanded')) {
+            this.closeAll()
+            this.open(card)
+            Modal.getOrCreateInstance(this.modalTarget).show()
+            return
+        }
+
+        this.closeAll()
+        card.classList.add('calendar-card-expanded')
+    }
+
+    //Clic ailleurs sur la page : referme la case ouverte
+    close(event) {
+        if (event.target.closest('.calendar-card-expanded')) {
+            return
+        }
+        this.closeAll()
+    }
+
+    closeAll() {
+        this.element.querySelectorAll('.calendar-card-expanded').forEach((card) => {
+            card.classList.remove('calendar-card-expanded')
+        })
     }
 
     //Affichage bouton supprimer du formulaire seulement si il est possible de supprimer
@@ -20,7 +54,7 @@ export default class extends Controller {
     }
 
     //Attribue les valeurs des humeurs a la modale de maniere dynamique
-    open(event) {
+    open(card) {
         //Retrait des message d'erreur précédent si il y en a
         const errorDivs = document.querySelectorAll('.invalid-feedback')
         errorDivs.forEach(div => div.remove())
@@ -28,12 +62,12 @@ export default class extends Controller {
         errorStyle.forEach(style => style.classList.remove('is-invalid'))
 
         //remplissage champ date si pré éxistant
-        const date = event.currentTarget.dataset.date
+        const date = card.dataset.date
         const dateInput = document.getElementById('mood_day')//l'id est celui généré par symfony
         dateInput.value = date
 
         //remplissage champ valeur si pré éxistant
-        const value = event.currentTarget.dataset.value
+        const value = card.dataset.value
         const valueInput = document.getElementById('mood_value')
         valueInput.value = value
         //Affichage dynamique chiffré du champ valeur à l'ouverture
@@ -43,12 +77,12 @@ export default class extends Controller {
         document.getElementById('mood-value-display').classList = 'fs-5 textMood' + valueInput.value
 
         //remplissage champ commentaire si pré éxistant
-        const comment = event.currentTarget.dataset.comment
+        const comment = card.dataset.comment
         const commentInput = document.getElementById('mood_comment')
         commentInput.value = comment
 
         //Affichage dynamique bouton supprimer
-        this.toggleDeleteButton(event.currentTarget.dataset.hasMood)
+        this.toggleDeleteButton(card.dataset.hasMood)
         this.characterLeft()
 
     }

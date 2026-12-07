@@ -8,7 +8,8 @@
     {% include('partials/_date_nav.html.twig') %}
 {% endblock %}
 {% block panelContent %}
-    <div data-controller="calendar">
+    {# clic dehors -> referme la case #}
+    <div data-controller="calendar" data-action="click@window->calendar#close">
         <div class="text-center mx-auto container">
             <div class="row ">
                 <div class="col d-none d-lg-block">Lundi</div>
@@ -44,23 +45,24 @@
                 {% for i in 1..daysInMonth %}
                     {# declaration du jour pour itérer sur la date voir si elle est futur ou non #}
                     {% set day = askedDate|date('Y-m') ~ '-' ~ '%02d'|format(i) %}
-                    <div
-                        style="{{ day > today ? 'cursor:default' : 'cursor:pointer' }}"
-                        data-action="{{ day > today ? 'click->calendar#showFutureToast' : 'click->calendar#open' }}"
-                        data-date="{{ day }}"
-                        data-has-mood="{{ moodsByDay[i] is defined ? '1' : '0' }}"
-                        data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
-                        data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
-                        class=" small card hvr-reveal calendar-card calendar-cell px-0 
-                        {{ day == today ? 'calendar-today' }}
-                        {{ day > today ? 'bg-body-secondary sweep-red' }} 
-                        {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
-                        data-bs-toggle="{{ day <= today ? 'modal' }}"
-                        data-bs-target="#moodModal"
-                    >
-                        <div class="card-header p-0">{{ i }}</div>
-                        <div class="card-body p-0">
-                            <p>{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
+                    {# case fixe dans la grille, la card s'agrandit par-dessus #}
+                    <div class="calendar-cell px-0">
+                        <div
+                            style="{{ day > today ? 'cursor:default' : 'cursor:pointer' }}"
+                            data-action="{{ day > today ? 'click->calendar#showFutureToast' : 'click->calendar#showCard' }}"
+                            data-date="{{ day }}"
+                            data-has-mood="{{ moodsByDay[i] is defined ? '1' : '0' }}"
+                            data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
+                            data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
+                            class="small card hvr-reveal calendar-card
+                            {{ day == today ? 'calendar-today' }}
+                            {{ day > today ? 'bg-body-secondary sweep-red' }}
+                            {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
+                        >
+                            <div class="card-header p-0">{{ i }}</div>
+                            <div class="card-body p-0">
+                                <p class="m-0">{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
+                            </div>
                         </div>
                     </div>
                 {% endfor %}
@@ -69,7 +71,7 @@
 
         {# Modal: #}
         <!-- Modal -->
-        <div class="modal fade" id="moodModal" tabindex="-1" aria-labelledby="moodModalLabel" aria-hidden="true">
+        <div class="modal fade" id="moodModal" tabindex="-1" aria-labelledby="moodModalLabel" aria-hidden="true" data-calendar-target="modal">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     {{ form_start(moodForm) }}

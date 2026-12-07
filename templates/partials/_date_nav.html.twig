@@ -10,11 +10,12 @@
             <p class="m-0 fw-semibold">{{ patient.firstname|capitalize }} {{ patient.lastname|capitalize }}</p>
         </div>
     {% endif %}
-    {# Mois + nav fléche #}
-    <div class="col d-flex justify-content-center align-items-center">
-        <a class="nav-link fs-4" href="{{ path(app.current_route, app.current_route_parameters|merge({year: previousMonth|date('Y'), month: previousMonth|date('m')})) }}" aria-label="Mois précédent"><i class="fa-solid fa-circle-arrow-left"></i></a>
-        <p class="m-0">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr')|capitalize }}</p>
-        <a class="nav-link fs-4" href="{{ path(app.current_route, app.current_route_parameters|merge({year: nextMonth|date('Y'), month: nextMonth|date('m')})) }}" aria-label="Mois Suivant"><i class="fa-solid fa-circle-arrow-right"></i></a> 
+    {# Mois + boutons précédent / suivant, meme style que le bouton Retour #}
+    <div class="col d-flex justify-content-center align-items-center gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{{ path(app.current_route, app.current_route_parameters|merge({year: previousMonth|date('Y'), month: previousMonth|date('m')})) }}" aria-label="Mois précédent" title="Mois précédent"><i class="fa-solid fa-chevron-left"></i></a>
+        {# largeur mini pour que les boutons ne bougent pas selon le mois #}
+        <p class="m-0 fw-semibold text-center" style="min-width: 9rem;">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr')|capitalize }}</p>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ path(app.current_route, app.current_route_parameters|merge({year: nextMonth|date('Y'), month: nextMonth|date('m')})) }}" aria-label="Mois suivant" title="Mois suivant"><i class="fa-solid fa-chevron-right"></i></a>
     </div>
     {# Form navigation  #}
     <form class="col d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2" method="get">

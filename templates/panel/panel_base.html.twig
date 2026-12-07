@@ -34,9 +34,19 @@
                 <nav class="navbar bg-body-tertiary">
                     {% block panelNav %}{% endblock %}
                 </nav>
+                
             {% endif %}
 
             {% block panelContent %} {% endblock %}
         </div>
     </div>
+    {# Nav mobile en bas, remplace la sidebar sous lg #}
+    {% if block('mobileNav')|trim is not empty %}
+        <nav class="d-lg-none fixed-bottom bg-light border-top" aria-label="Navigation du panneau">
+            <ul class="nav nav-justified flex-nowrap">
+                {# liens remplis par le panel patient / caregiver #}
+                {% block mobileNav %}{% endblock %}
+            </ul>
+        </nav>
+    {% endif %}
 {% endblock %}
