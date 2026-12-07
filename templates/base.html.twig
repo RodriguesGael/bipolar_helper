@@ -6,11 +6,12 @@
         <script src="https://kit.fontawesome.com/c67fdac7c4.js" crossorigin="anonymous"></script>
         <title>{% block title %}{% endblock %}</title>
         
-        {% block stylesheets %}{% endblock %}
-
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
+
+        {# apres l'importmap pour que le css des pages passe apres Bootstrap et app.css #}
+        {% block stylesheets %}{% endblock %}
     </head>
     <body class="d-flex flex-column h-100">
         <header>

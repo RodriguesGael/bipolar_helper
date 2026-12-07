@@ -1,5 +1,9 @@
 {% extends 'panel/patient/panel_base.html.twig' %}
 {% block title %}Panneau-Calendrier d'humeur{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/mood-calendar.css') }}">
+{% endblock %}
 {% block panelNav %}
     {% include('partials/_date_nav.html.twig') %}
 {% endblock %}

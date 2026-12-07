@@ -1,0 +1,51 @@
+/* page d'accueil (templates/home/index.html.twig) */
+
+/* hero : léger dégradé bleu pour le détacher du reste */
+.home-hero {
+    background: linear-gradient(180deg, rgba(var(--blue), .08), transparent);
+}
+
+/* cadre façon fenêtre de navigateur autour des captures */
+.screenshot {
+    border-radius: .75rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1rem 2rem rgba(var(--dark), .15);
+    transition: transform 0.3s;
+}
+
+.screenshot:hover {
+    transform: translateY(-4px);
+}
+
+/* capture ecran homepage */
+.screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* icone homepage humeur/stats/partage */
+.feature-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: .75rem;
+    font-size: 1.3rem;
+    color: rgb(var(--feature-color));
+    background: rgba(var(--feature-color), .12);
+}
+
+.feature-blue {
+    --feature-color: var(--blue);
+}
+
+.feature-green {
+    --feature-color: var(--green);
+}
+
+.feature-purple {
+    --feature-color: var(--purple);
+}
