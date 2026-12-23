@@ -8,10 +8,10 @@
     {% include('partials/_date_nav.html.twig') %}
 {% endblock %}
 {% block panelContent %}
-    {# clic dehors -> referme la case #}
     <div data-controller="calendar" data-action="click@window->calendar#close">
         <div class="text-center mx-auto container">
             <div class="row ">
+                {# Jour raccourcis pour affichage mobile #}
                 <div class="col d-none d-lg-block">Lundi</div>
                 <div class="col d-lg-none px-0">Lun</div>
                 <div class="col d-none d-lg-block ">Mardi</div>
@@ -27,6 +27,7 @@
                 <div class="col d-none d-lg-block">Dimanche</div>
                 <div class="col d-lg-none px-0">Dim</div>
             </div>
+
             {# Début calendrier #}
             <div class="row mt-1">
                 {# Cellule vide pour le début du mois #}
@@ -45,20 +46,23 @@
                 {% for i in 1..daysInMonth %}
                     {# declaration du jour pour itérer sur la date voir si elle est futur ou non #}
                     {% set day = askedDate|date('Y-m') ~ '-' ~ '%02d'|format(i) %}
-                    {# case fixe dans la grille, la card s'agrandit par-dessus #}
                     <div class="calendar-cell px-0">
                         <div
+                            {# jour futur pas de curseur #}
                             style="{{ day > today ? 'cursor:default' : 'cursor:pointer' }}"
+                            {# jour futur, on montre un toast erreur au lieu d'ouvrir la modale #}
                             data-action="{{ day > today ? 'click->calendar#showFutureToast' : 'click->calendar#showCard' }}"
                             data-date="{{ day }}"
                             data-has-mood="{{ moodsByDay[i] is defined ? '1' : '0' }}"
                             data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
                             data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
+                            {# hvr-reveal contour des cards au hover, bleu si ok, rouge si futur cadre noir si date du jour #}
                             class="small card hvr-reveal calendar-card
                             {{ day == today ? 'calendar-today' }}
                             {{ day > today ? 'bg-body-secondary sweep-red' }}
                             {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
                         >
+                            {# i = Jour de la card #}
                             <div class="card-header p-0">{{ i }}</div>
                             <div class="card-body p-0">
                                 <p class="m-0">{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
@@ -70,7 +74,6 @@
         </div>
 
         {# Modal: #}
-        <!-- Modal -->
         <div class="modal fade" id="moodModal" tabindex="-1" aria-labelledby="moodModalLabel" aria-hidden="true" data-calendar-target="modal">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
@@ -91,7 +94,7 @@
                         <div class="mb-3">
                             {{ form_label(moodForm.comment) }}
                             {{ form_widget(moodForm.comment) }}
-                            {# Compteur de caractères restant, appel a la characterLeft() définie dans le MoodType en attribut #} 
+                            {# Compteur de caractères restant, appel a la characterLeft() définie dans le formulaire MoodType en attribut #} 
                             <p class="small text-end text-body-secondary" id="characterCount"></p>
                             {{ form_errors(moodForm.comment) }}
                         </div>
@@ -106,6 +109,7 @@
                 </div>
             </div>
         </div>
+
         {# toast clic sur une case futur #}
         <div
             class="toast text-bg-danger position-fixed z-3 top-0 mt-3 start-50 translate-middle-x"

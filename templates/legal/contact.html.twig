@@ -49,6 +49,14 @@
                     Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem natus optio culpa, qui numquam
                     voluptatum perspiciatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.
                 </p>
+
+                {# boutons de debug, seulement en dev (les routes n'existent pas en prod) #}
+                {% if app.environment == 'dev' %}
+                    <div class="d-flex gap-2 mt-4">
+                        <a href="{{ path('debug_login_patient') }}" class="btn btn-outline-secondary btn-sm" title="Connexion patient"><i class="fa-solid fa-bug"></i> Patient</a>
+                        <a href="{{ path('debug_login_caregiver') }}" class="btn btn-outline-secondary btn-sm" title="Connexion soignant"><i class="fa-solid fa-bug"></i> Soignant</a>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </div>

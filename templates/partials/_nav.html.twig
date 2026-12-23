@@ -9,11 +9,6 @@
                     href="{{ path('home') }}"
                     aria-label="Accueil Bipolar helper"
                 >Bh</a>
-                {# boutons de debug, seulement en dev (les routes n'existent pas en prod) #}
-                {% if app.environment == 'dev' %}
-                    <a href="{{ path('debug_login_patient') }}" class="btn btn-outline-light btn-sm" title="Connexion patient"><i class="fa-solid fa-bug"></i><span class="d-none d-lg-inline"> Patient</span></a>
-                    <a href="{{ path('debug_login_caregiver') }}" class="btn btn-outline-light btn-sm" title="Connexion soignant"><i class="fa-solid fa-bug"></i><span class="d-none d-lg-inline"> Soignant</span></a>
-                {% endif %}
             </div>
             {# Milieu,Titre #}
             <div class="col-4 text-center">

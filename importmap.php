@@ -1,5 +1,25 @@
 <?php
 
+return [
+    // point d'entrée, appelé par importmap('app') dans base.html.twig
+    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    // framework des controllers JS
+    '@hotwired/stimulus' => ['version' => '3.2.2'],
+    // charge automatiquement les controllers de assets/controllers/
+    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    // change de page sans rechargement complet
+    '@hotwired/turbo' => ['version' => '8.0.23'],
+    // JS bootstrap : modales, toasts, offcanvas
+    'bootstrap' => ['version' => '5.3.8'],
+    // dépendance de bootstrap : position des tooltips / dropdowns
+    '@popperjs/core' => ['version' => '2.11.8'],
+    // CSS bootstrap, type css -> balise <link>
+    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.8', 'type' => 'css'],
+    // graphiques des pages statistiques
+    'chart.js' => ['version' => '4.6.1'],
+    // dépendance de chart.js : gestion des couleurs
+    '@kurkle/color' => ['version' => '0.3.4'],
+];
 /**
  * Returns the importmap for this application.
  *
@@ -22,14 +42,3 @@
  *     entrypoint?: bool,
  * }>
  */
-return [
-    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
-    '@hotwired/stimulus' => ['version' => '3.2.2'],
-    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
-    '@hotwired/turbo' => ['version' => '8.0.23'],
-    'bootstrap' => ['version' => '5.3.8'],
-    '@popperjs/core' => ['version' => '2.11.8'],
-    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.8', 'type' => 'css'],
-    'chart.js' => ['version' => '4.6.1'],
-    '@kurkle/color' => ['version' => '0.3.4'],
-];

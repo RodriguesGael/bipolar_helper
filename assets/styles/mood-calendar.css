@@ -1,5 +1,5 @@
-/* calendrier d'humeur du patient (templates/panel/patient/mood/index.html.twig)
-   cases du calendrier, couleurs d'humeur et modale */
+/* calendrier d'humeur du patient 
+(templates/panel/patient/mood/index.html.twig) */
 
 .calendar-today {
     outline: 3px solid rgb(var(--dark));
@@ -96,19 +96,6 @@
     resize: none;
     field-sizing: content;
 }
-
-/* mood : 1 a 10
-#E85C50
-#EC7A45
-#F0983F
-#F2B33C
-#F0CC3A
-#D4CF3A
-#ADC940
-#8BC34A
-#5BB553
-#33A05A
-*/
 
 /* fond des cases selon l'humeur */
 .mood1 {

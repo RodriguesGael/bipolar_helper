@@ -4,7 +4,7 @@ import { Modal, Toast } from "bootstrap"
 export default class extends Controller {
     static targets = ['futureToast', 'modal']
 
-    //Toast d'erreur au clic sur un jour futur, a la place de la modale
+    //toast d'erreur au clic sur un jour futur
     showFutureToast() {
         this.closeAll()
         Toast.getOrCreateInstance(this.futureToastTarget).show()
@@ -13,10 +13,8 @@ export default class extends Controller {
     //1er clic agrandit si texte coupé, sinon modale
     showCard(event) {
         const card = event.currentTarget
-
         //contenu plus haut que la case = texte coupé
         const textIsCut = card.scrollHeight > card.clientHeight
-
         //pas de commentaire, texte entier ou déjà ouverte -> modale
         if (card.dataset.comment === '' || !textIsCut || card.classList.contains('calendar-card-expanded')) {
             this.closeAll()
@@ -24,7 +22,6 @@ export default class extends Controller {
             Modal.getOrCreateInstance(this.modalTarget).show()
             return
         }
-
         this.closeAll()
         card.classList.add('calendar-card-expanded')
     }
@@ -60,31 +57,25 @@ export default class extends Controller {
         errorDivs.forEach(div => div.remove())
         const errorStyle = document.querySelectorAll('.is-invalid')
         errorStyle.forEach(style => style.classList.remove('is-invalid'))
-
         //remplissage champ date si pré éxistant
         const date = card.dataset.date
         const dateInput = document.getElementById('mood_day')//l'id est celui généré par symfony
         dateInput.value = date
-
         //remplissage champ valeur si pré éxistant
         const value = card.dataset.value
         const valueInput = document.getElementById('mood_value')
         valueInput.value = value
         //Affichage dynamique chiffré du champ valeur à l'ouverture
         document.getElementById('mood-value-display').textContent = valueInput.value
-
         //Coloration texte selecteur range avec la couleur de l'humeur
         document.getElementById('mood-value-display').classList = 'fs-5 textMood' + valueInput.value
-
         //remplissage champ commentaire si pré éxistant
         const comment = card.dataset.comment
         const commentInput = document.getElementById('mood_comment')
         commentInput.value = comment
-
         //Affichage dynamique bouton supprimer
         this.toggleDeleteButton(card.dataset.hasMood)
         this.characterLeft()
-
     }
     //Pour le champ range de moodForm Value
     showValue(event) {
@@ -105,6 +96,5 @@ export default class extends Controller {
         // Calcul des caractères restants
         const remaining = maxLength - currentLength;
         charCount.textContent = remaining + ' caractères restants';
-
     }
 }

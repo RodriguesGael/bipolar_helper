@@ -1,11 +1,10 @@
 /* page d'accueil (templates/home/index.html.twig) */
-
-/* hero : léger dégradé bleu pour le détacher du reste */
+/*léger dégradé bleu pour le détacher du reste*/
 .home-hero {
     background: linear-gradient(180deg, rgba(var(--blue), .08), transparent);
 }
 
-/* cadre façon fenêtre de navigateur autour des captures */
+/* cadre arrondi autour des capture d'écran */
 .screenshot {
     border-radius: .75rem;
     overflow: hidden;
@@ -18,14 +17,14 @@
     transform: translateY(-4px);
 }
 
-/* capture ecran homepage */
+/* capture ecran */
 .screenshot img {
     display: block;
     width: 100%;
     height: auto;
 }
 
-/* icone homepage humeur/stats/partage */
+/* icone humeur/stats/partage */
 .feature-icon {
     display: inline-flex;
     justify-content: center;

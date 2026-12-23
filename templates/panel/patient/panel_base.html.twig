@@ -1,7 +1,5 @@
 {% extends 'panel/panel_base.html.twig' %}
-
 {% block mainNav %}
-    
     <li class="nav-item">
         <a
             href="{{ path('panel_patient_home') }}"
@@ -38,8 +36,6 @@
         ><i class="fa-solid fa-gear hvr-icon"></i> Paramètres du profil</a>
     </li>
 {% endblock %}
-
-{# Nav mobile : icone au dessus du texte, couleur du lien actif comme la sidebar #}
 {% block mobileNav %}
     <li class="nav-item">
         <a

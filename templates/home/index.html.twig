@@ -1,13 +1,10 @@
 {% extends 'base.html.twig' %}
-
 {% block title %}Accueil - Bipolar helper{% endblock %}
 {% block stylesheets %}
     {{ parent() }}
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 {% endblock %}
-
 {% block body %}
-
     <section class="home-hero py-5">
         <div class="container">
             <div class="row align-items-center g-5">
@@ -32,7 +29,6 @@
             </div>
         </div>
     </section>
-
     {# Fonctionnalités : 1 par ligne en mobile, 3 a partir de md #}
     <section class="py-4">
         <div class="container">
@@ -55,7 +51,6 @@
             </div>
         </div>
     </section>
-
     {# Capture des statistiques a gauche, texte a droite #}
     <section class="py-5">
         <div class="container">

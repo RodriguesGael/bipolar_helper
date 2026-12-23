@@ -19,6 +19,7 @@ class MoodRepository extends ServiceEntityRepository
     }
 
     //Retourne un mois
+    //nextMonth encadre le mois chercher, évitant de devoir calculer le dernier jour du mois. 
     public function findByPatientAndMonth(Patient $patient, DateTimeImmutable $askedDate, DateTimeImmutable $nextMonth): array
     {
         return $this->createQueryBuilder('m')

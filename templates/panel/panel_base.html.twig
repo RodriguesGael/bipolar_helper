@@ -1,6 +1,5 @@
 {# Pour gérer les liens actifs grace a l'attribut route #}
 {% set route = app.request.attributes.get('_route') %}
-
 {% extends 'base.html.twig' %}
 {% block stylesheets %}
     {{ parent() }}
@@ -27,20 +26,18 @@
                 {% block mainNav %}{% endblock %}
             </ul>
         </div>
-        {# Contenue panneau #}
+        {# Contenue pannel #}
         <div class="flex-grow-1 panel-content">{# flex grow pour que la nav et le pannel prennent toutes leurs places #}
             {# nav Pannel #}
             {% if block('panelNav')|trim is not empty %} {# Pour ne pas afficher de nav la ou elle ne sert pas #}
                 <nav class="navbar bg-body-tertiary">
                     {% block panelNav %}{% endblock %}
                 </nav>
-                
             {% endif %}
-
             {% block panelContent %} {% endblock %}
         </div>
     </div>
-    {# Nav mobile en bas, remplace la sidebar sous lg #}
+    {# Nav mobile en bas, remplace mainNav #}
     {% if block('mobileNav')|trim is not empty %}
         <nav class="d-lg-none fixed-bottom bg-light border-top" aria-label="Navigation du panneau">
             <ul class="nav nav-justified flex-nowrap">

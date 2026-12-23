@@ -78,8 +78,6 @@ class Patient implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Mood::class, mappedBy: 'patient', orphanRemoval: true)]
     private Collection $moods;
 
-
-
     /**
      * @var Collection<int, Contact>
      */

@@ -33,19 +33,19 @@
         "symfony/runtime": "8.1.*",
         "symfony/security-bundle": "8.1.*",
         "symfony/serializer": "8.1.*",
-        "symfony/stimulus-bundle": "^3.7",
+        "symfony/stimulus-bundle": "^3.9",
         "symfony/string": "8.1.*",
         "symfony/translation": "8.1.*",
         "symfony/twig-bundle": "8.1.*",
-        "symfony/ux-chartjs": "^3.7",
-        "symfony/ux-turbo": "^3.7",
+        "symfony/ux-chartjs": "^3.9",
+        "symfony/ux-turbo": "^3.9.1",
         "symfony/validator": "8.1.*",
         "symfony/web-link": "8.1.*",
         "symfony/yaml": "8.1.*",
         "symfonycasts/verify-email-bundle": "^1.18",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/intl-extra": "^3.30",
-        "twig/twig": "^2.12|^3.0"
+        "twig/twig": "^2.12|^3.32.1"
     },
     "config": {
         "allow-plugins": {
