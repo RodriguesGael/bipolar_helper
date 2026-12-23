@@ -2,8 +2,31 @@
 
 {% block title %}Accueil-Panneau de gestion{% endblock %}
 {% block panelNav %}
-    <p>Pannel Nav</p>
+
 {% endblock %}
 {% block panelContent %}
-<p>Bienvenue dans le panneau de gestion</p>
+    <div class="container-fluid mt-4">
+        <h2 class="text-center mb-4">Bonjour {{ app.user.firstname|capitalize }}<br> Bienvenue dans votre espace Bipolar Helper</h2>
+        {# 1 card par ligne en mobile, 2 en md #}
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <a href="{{ path('panel_caregiver_patient_list') }}" class="card h-100 shadow-sm border home-card card-green text-decoration-none">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-user-doctor fs-2 text-success hvr-icon"></i>
+                        <h3 class="h5 card-title">Liste des patients</h3>
+                        <p class="card-text text-secondary">Retrouvez tous vos patients dans cet espace dédié</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12 col-md-6">
+                <a href="{{ path('panel_caregiver_parameter') }}" class="card h-100 shadow-sm border home-card card-grey text-decoration-none">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-gear fs-2 text-secondary"></i>
+                        <h3 class="h5 card-title">Paramètres</h3>
+                        <p class="card-text text-secondary">Gardez le contrôle sur vos données dans l'espace paramètres</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
 {% endblock %}

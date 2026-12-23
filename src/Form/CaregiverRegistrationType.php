@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints\IsTrue;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
-class CaregiverRegistrationFormType extends AbstractType
+class CaregiverRegistrationType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -32,7 +32,7 @@ class CaregiverRegistrationFormType extends AbstractType
             ->add('plainPassword', RepeatedType::class, [
                 'mapped' => false,
                 'type' => PasswordType::class,
-                'invalid_message' => 'Les Mot de passes ne correspondent pas',
+                'invalid_message' => 'Les mots de passe ne correspondent pas',
                 'options' => ['attr' => ['class' => 'password-field']],
                 'required' => true,
                 'first_options'  => [
@@ -45,11 +45,11 @@ class CaregiverRegistrationFormType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank(
-                        message: 'Veuillez rentrer un mot de passe',
+                        message: 'Veuillez saisir un mot de passe',
                     ),
                     new Length(
                         min: 6,
-                        minMessage: 'Votre mot de passe devrait être d\'au moin {{ limit }} caractères',
+                        minMessage: 'Votre mot de passe doit faire au moins {{ limit }} caractères',
                         // max length allowed by Symfony for security reasons
                         max: 4096,
                     ),
@@ -59,7 +59,7 @@ class CaregiverRegistrationFormType extends AbstractType
                 'mapped' => false,
                 'constraints' => [
                     new IsTrue(
-                        message: 'Vous devez accepter les termes d\'utilisation',
+                        message: "Vous devez accepter les conditions d'utilisation",
                     ),
                 ],
             ])

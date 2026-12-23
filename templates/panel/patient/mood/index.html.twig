@@ -1,53 +1,17 @@
-{# TODO: 
--Responsive mobile
--Navbar mobile 
-#}
 {% extends 'panel/patient/panel_base.html.twig' %}
 {% block title %}Panneau-Calendrier d'humeur{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/mood-calendar.css') }}">
+{% endblock %}
 {% block panelNav %}
-    <div class="w-100 d-flex flex-column flex-lg-row align-items-center gap-2 px-2">
-        {# div vide pour centrer les flèches, seulement en grand écran #}
-        <div class="col d-none d-lg-block"></div>
-        {# Mois + nav fléche #}
-        <div class="col d-flex justify-content-center align-items-center">
-            <a class="nav-link fs-4" href="{{ path('panel_patient_mood', {year: previousMonth|date('Y'), month: previousMonth|date('m')}) }}" aria-label="Mois précédent"><i class="fa-solid fa-circle-arrow-left"></i></a>
-            <p class="m-0">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr')|capitalize }}</p>
-            <a class="nav-link fs-4" href="{{ path('panel_patient_mood', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}" aria-label="Mois Suivant"><i class="fa-solid fa-circle-arrow-right"></i></a> 
-        </div>
-        {# Form navigation  #}
-        <form class="col d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2" method="get">
-            <label class="form-label m-0" for="month">Mois :</label>
-            <select class="form-select w-auto" name="month" id="month">
-                {% for month in 1..12 %}
-                    <option
-                        value="{{ ('2000-' ~ month ~ '-01')|date('m') }}"
-                        {% if month == askedDate|date('m') %}
-                        selected
-                        {% endif %}
-                    >{{ ('2000-' ~ month ~ '-01')|format_date(pattern: 'MMMM', locale: 'fr')|capitalize }}</option>
-                {% endfor %}
-            </select>
-            <label class="form-label m-0" for="year">Année :</label>
-            <select class="form-select w-auto" name="year" id="year">
-                {# affichage jusqu'a n-5 #}
-                {# J'inclus askedDate en max si jamais on va dans des dates futures pour ne pas casser le select, meme si on ne peux pas remplir ces données la #}
-                {% for year in min('now'|date('Y') - 5, askedDate|date('Y'))..max('now'|date('Y'), askedDate|date('Y')) %}<option
-                        value="{{ year }}"
-                        {% if year == askedDate|date('Y') %}
-                        selected
-                        {% endif %}
-                    >{{ year }}</option>
-                {% endfor %}
-            </select>
-            <button type="submit" class="btn btn-primary">Rechercher</button> 
-        </form>
-    </div>
-
+    {% include('partials/_date_nav.html.twig') %}
 {% endblock %}
 {% block panelContent %}
-    <div data-controller="calendar">
+    <div data-controller="calendar" data-action="click@window->calendar#close">
         <div class="text-center mx-auto container">
             <div class="row ">
+                {# Jour raccourcis pour affichage mobile #}
                 <div class="col d-none d-lg-block">Lundi</div>
                 <div class="col d-lg-none px-0">Lun</div>
                 <div class="col d-none d-lg-block ">Mardi</div>
@@ -63,6 +27,7 @@
                 <div class="col d-none d-lg-block">Dimanche</div>
                 <div class="col d-lg-none px-0">Dim</div>
             </div>
+
             {# Début calendrier #}
             <div class="row mt-1">
                 {# Cellule vide pour le début du mois #}
@@ -77,30 +42,39 @@
                     {% endfor %}
                 {% endif %}
                 {# Cards pour chaque jour dans le mois #}
+                {% set today = 'now'|date('Y-m-d') %}
                 {% for i in 1..daysInMonth %}
-                    <div
-                        style="cursor:pointer;"
-                        data-action="click->calendar#open"
-                        data-date="{{ askedDate|date('Y-m') }}-{{ '%02d'|format(i) }}"
-                        data-has-mood="{{ moodsByDay[i] is defined ? '1' : '0' }}"
-                        data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
-                        data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
-                        class=" small card calendar-card calendar-cell px-0 {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
-                        data-bs-toggle="modal"
-                        data-bs-target="#moodModal"
-                    >
-                        <div class="card-header p-0">{{ i }}</div>
-                        <div class="card-body p-0">
-                            <p>{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
+                    {# declaration du jour pour itérer sur la date voir si elle est futur ou non #}
+                    {% set day = askedDate|date('Y-m') ~ '-' ~ '%02d'|format(i) %}
+                    <div class="calendar-cell px-0">
+                        <div
+                            {# jour futur pas de curseur #}
+                            style="{{ day > today ? 'cursor:default' : 'cursor:pointer' }}"
+                            {# jour futur, on montre un toast erreur au lieu d'ouvrir la modale #}
+                            data-action="{{ day > today ? 'click->calendar#showFutureToast' : 'click->calendar#showCard' }}"
+                            data-date="{{ day }}"
+                            data-has-mood="{{ moodsByDay[i] is defined ? '1' : '0' }}"
+                            data-value="{{ moodsByDay[i] is defined ? moodsByDay[i].value : '5' }}"
+                            data-comment="{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}"
+                            {# hvr-reveal contour des cards au hover, bleu si ok, rouge si futur cadre noir si date du jour #}
+                            class="small card hvr-reveal calendar-card
+                            {{ day == today ? 'calendar-today' }}
+                            {{ day > today ? 'bg-body-secondary sweep-red' }}
+                            {{ moodsByDay[i] is defined ? 'mood' ~ moodsByDay[i].value : '' }}"
+                        >
+                            {# i = Jour de la card #}
+                            <div class="card-header p-0">{{ i }}</div>
+                            <div class="card-body p-0">
+                                <p class="m-0">{{ moodsByDay[i] is defined ? moodsByDay[i].comment : '' }}</p>
+                            </div>
                         </div>
                     </div>
                 {% endfor %}
             </div>
-        </div> 
+        </div>
 
         {# Modal: #}
-        <!-- Modal -->
-        <div class="modal fade" id="moodModal" tabindex="-1" aria-labelledby="moodModalLabel" aria-hidden="true">
+        <div class="modal fade" id="moodModal" tabindex="-1" aria-labelledby="moodModalLabel" aria-hidden="true" data-calendar-target="modal">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     {{ form_start(moodForm) }}
@@ -108,8 +82,6 @@
                         <h1 class="modal-title fs-5" id="moodModalLabel">Humeur du jour</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
                     </div>
-                    {# alerte afficher dynamiquement #}
-                    <div class="alert alert-danger m-0 d-none" role="alert" id="futurDayAlert">Impossible de remplir un jour futur</div>
                     <div class="modal-body">
                         {{ form_row(moodForm.day) }}
                         <div class="mb-3">
@@ -122,13 +94,13 @@
                         <div class="mb-3">
                             {{ form_label(moodForm.comment) }}
                             {{ form_widget(moodForm.comment) }}
-                            {# Compteur de caractères restant, appel a la characterLeft() définie dans le MoodType en attribut #} 
+                            {# Compteur de caractères restant, appel a la characterLeft() définie dans le formulaire MoodType en attribut #} 
                             <p class="small text-end text-body-secondary" id="characterCount"></p>
                             {{ form_errors(moodForm.comment) }}
                         </div>
                     </div>
                     <div class="modal-footer">
-                        {# me-auto pousse supprimer a gauche, loin de sauvegarder #}
+                        {# me-auto met supprimer a gauche, pour eviter les missclick #}
                         {{ form_widget(moodForm.delete, {attr: {class: 'btn-danger me-auto'}}) }}
                         {{ form_widget(moodForm.submit) }}
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
@@ -137,8 +109,26 @@
                 </div>
             </div>
         </div>
-    </div>
 
+        {# toast clic sur une case futur #}
+        <div
+            class="toast text-bg-danger position-fixed z-3 top-0 mt-3 start-50 translate-middle-x"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+            data-calendar-target="futureToast"
+            data-bs-delay="3000"
+        >
+            <div class="d-flex">
+                <div class="toast-body">
+                    <p class="me-auto m-0">
+                        Impossible de remplir une date future
+                    </p>
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+            </div>
+        </div>
+    </div>
 {% endblock %}
 
 

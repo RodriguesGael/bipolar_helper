@@ -1,36 +1,43 @@
-{# Pour gérer les liens actifs grace a l'attribut route #}
-{% set route = app.request.attributes.get('_route') %} 
+{% extends 'panel/panel_base.html.twig' %}
 
-{% extends 'base.html.twig' %}
-{% block body %}
-    <div class="d-flex h-100">
-        {# Sidebar #}
-        <div class="d-none d-lg-flex flex-column flex-shrink-0 p-3 bg-light" style="width: 230px;">
-            <ul class="nav nav-pills flex-column mb-auto">
-                <li class="nav-item">
-                    <a
-                        href="{{ path('panel_caregiver_patient_list') }}"
-                        class="nav-link {{ route == 'panel_caregiver_patient_list' ? 'active' : 'link-dark' }}"
-                        {{ route == 'panel_caregiver_patient_list' ? 'aria-current="page"' }}
-                    >Liste des patient</a>
-                </li>
-                <li>
-                    <a
-                        href="{{ path('panel_caregiver_parameter') }}"
-                        class="nav-link {{ route == 'panel_caregiver_parameter' ? 'active' : 'link-dark' }}"
-                        {{ route == 'panel_caregiver_parameter' ? 'aria-current="page"' }}
-                    >Paramètres du profil</a>
-                </li>
-            </ul>
-        </div>
-        {# Contenue panneau #}
-        <div class="flex-grow-1 panel-content">{# flex grow pour que la nav et le pannel prennent toutes leurs places #}
-            {# nav Pannel #}
-            <nav class="navbar bg-body-tertiary">
-                {% block panelNav %}{% endblock %}
-            </nav>
+{% block mainNav %}
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_caregiver_home') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_caregiver_home' ? 'active bg-dark' : 'hvr-sweep-to-right sweep-dark link-dark' }}"
+            {{ route == 'panel_caregiver_home' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-house hvr-icon"></i> Accueil</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_caregiver_patient_list') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_caregiver_patient_list' ? 'active bg-success' : 'hvr-sweep-to-right sweep-green link-dark' }}"
+            {{ route == 'panel_caregiver_patient_list' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-user-doctor hvr-icon"></i> Liste des patients</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_caregiver_parameter') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_caregiver_parameter' ? 'active bg-secondary' : 'hvr-sweep-to-right sweep-grey link-dark' }}"
+            {{ route == 'panel_caregiver_parameter' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-gear hvr-icon"></i> Paramètres</a>
+    </li>
 
-            {% block panelContent %} {% endblock %}
-        </div>
-    </div>
+{% endblock %}
+
+{% block mobileNav %}
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_caregiver_patient_list') }}"
+            class="nav-link d-flex flex-column align-items-center px-1 py-2 small {{ route == 'panel_caregiver_patient_list' ? 'link-success fw-semibold' : 'link-secondary' }}"
+            {{ route == 'panel_caregiver_patient_list' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-user-doctor fs-5"></i>Patients</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_caregiver_parameter') }}"
+            class="nav-link d-flex flex-column align-items-center px-1 py-2 small link-secondary {{ route == 'panel_caregiver_parameter' ? 'fw-semibold' }}"
+            {{ route == 'panel_caregiver_parameter' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-gear fs-5"></i>Paramètres</a>
+    </li>
 {% endblock %}

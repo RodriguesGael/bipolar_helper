@@ -1,43 +1,12 @@
 {% extends 'panel/patient/panel_base.html.twig' %}
 
 {% block title %}Panneau-Statistiques{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/statistics.css') }}">
+{% endblock %}
 {% block panelNav %}
-    <div class="w-100 d-flex flex-column flex-lg-row align-items-center gap-2 px-2">
-        {# div vide pour centrer les flèches, seulement en grand écran #}
-        <div class="col d-none d-lg-block"></div>
-        {# Mois + nav fléche #}
-        <div class="col d-flex justify-content-center align-items-center">
-            <a class="nav-link fs-4" href="{{ path('panel_patient_statistics', {year: previousMonth|date('Y'), month: previousMonth|date('m')}) }}" aria-label="Mois précédent"><i class="fa-solid fa-circle-arrow-left"></i></a>
-            <p class="m-0">{{ askedDate|format_date(pattern: 'MMMM yyyy', locale: 'fr')|capitalize }}</p>
-            <a class="nav-link fs-4" href="{{ path('panel_patient_statistics', {year: nextMonth|date('Y'), month: nextMonth|date('m')}) }}" aria-label="Mois Suivant"><i class="fa-solid fa-circle-arrow-right"></i></a> 
-        </div>
-        {# Form navigation  #}
-        <form class="col d-flex flex-wrap justify-content-center justify-content-lg-end align-items-center gap-2" method="get">
-            <label class="form-label m-0" for="month">Mois :</label>
-            <select class="form-select w-auto" name="month" id="month">
-                {% for month in 1..12 %}
-                    <option
-                        value="{{ ('2000-' ~ month ~ '-01')|date('m') }}"
-                        {% if month == askedDate|date('m') %}
-                        selected
-                        {% endif %}
-                    >{{ ('2000-' ~ month ~ '-01')|format_date(pattern: 'MMMM', locale: 'fr')|capitalize }}</option>
-                {% endfor %}
-            </select>
-            <label class="form-label m-0" for="year">Année :</label>
-            <select class="form-select w-auto" name="year" id="year">
-                {# affichage jusqu'a n-5 #}
-                {% for year in min('now'|date('Y') - 5, askedDate|date('Y'))..max('now'|date('Y'), askedDate|date('Y')) %}                    <option
-                        value="{{ year }}"
-                        {% if year == askedDate|date('Y') %}
-                        selected
-                        {% endif %}
-                    >{{ year }}</option>
-                {% endfor %}
-            </select>
-            <button type="submit" class="btn btn-primary">Rechercher</button> 
-        </form>
-    </div>
+    {% include('partials/_date_nav.html.twig') %}
 {% endblock %}
 {% block panelContent %}
     {{ include('panel/_statistics_charts.html.twig') }}

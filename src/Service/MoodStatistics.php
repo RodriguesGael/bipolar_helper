@@ -14,14 +14,12 @@ class MoodStatistics
     public function __construct(
         private ChartBuilderInterface $chartBuilder,
         private MoodRepository $moodRepository,
-    ) {
-    }
+    ) {}
 
     public function buildCharts(Patient $patient, \DateTimeImmutable $askedDate): array
     {
-        $nextMonth = $askedDate->modify('+1 month');
+        $nextMonth = $askedDate->modify('+1 month');//encadre la requete au mois actuel (entre le 1er du mois demandé et nextmonth)
         $moods = $this->moodRepository->findByPatientAndMonth($patient, $askedDate, $nextMonth);
-
         $valuesByDay = [];
         $commentsByDay = [];
         $moodCounter = [
@@ -38,7 +36,7 @@ class MoodStatistics
         ];
 
         foreach ($moods as $mood) {
-            $valuesByDay[(int) $mood->getDay()->format('j')] = $mood->getValue(); //tableau qui associe jour=>valuer humeur pour la lineChart
+            $valuesByDay[(int) $mood->getDay()->format('j')] = $mood->getValue(); //tableau qui associe jour=>valeur humeur pour la lineChart
             $commentsByDay[(int) $mood->getDay()->format('j')] = $mood->getComment(); //jour=>commentaire pour le tooltip
             $moodCounter[($mood->getValue())]++; //Tableau qui compte le nombre de jour par mood pour la chart Pie
         }

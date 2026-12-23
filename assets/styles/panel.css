@@ -1,0 +1,149 @@
+/* panneaux patient et soignant (chargé par templates/panel/panel_base.html.twig)
+   sidebar, effets des liens et cards de l'accueil des panneaux */
+
+/* permet au contenu du panneau de rétrécir sinon les charts bloquent le responsive */
+.panel-content {
+    min-width: 0;
+}
+
+.panel-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+/* place pour la nav mobile fixée en bas
+   sur le contenu et pas le body : le body est en h-100, le contenu le dépasse */
+@media (max-width: 991.98px) {
+    .panel-content {
+        padding-bottom: 4rem;
+    }
+}
+/* apparence basique des cards sans animations */
+.basic-card {
+    box-shadow: 0 .1rem 0.3rem rgba(var(--grey), .3) !important;
+}
+
+/* panel home card */
+.home-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .5rem 1rem rgba(var(--card-color), .3) !important;
+}
+
+.card-blue {
+    --card-color: var(--blue);
+}
+
+.card-green {
+    --card-color: var(--green);
+}
+
+.card-red {
+    --card-color: var(--red);
+}
+
+.card-grey {
+    --card-color: var(--grey);
+}
+
+/* Sweep To Right */
+.hvr-sweep-to-right {
+    display: block;
+    vertical-align: middle;
+    -webkit-transform: perspective(1px) translateZ(0);
+    transform: perspective(1px) translateZ(0);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+    position: relative;
+    -webkit-transition-property: color;
+    transition-property: color;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+}
+
+.hvr-sweep-to-right:before {
+    border-radius: inherit;
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgb(var(--sweep-color, var(--blue)));
+    -webkit-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transform-origin: 0 50%;
+    transform-origin: 0 50%;
+    -webkit-transition-property: transform;
+    transition-property: transform;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+}
+
+.hvr-sweep-to-right:hover,
+.hvr-sweep-to-right:focus,
+.hvr-sweep-to-right:active {
+    color: white !important;
+}
+
+.hvr-sweep-to-right:hover:before,
+.hvr-sweep-to-right:focus:before,
+.hvr-sweep-to-right:active:before {
+    -webkit-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+/* couleurs du sweep, aussi lues par hvr-reveal dans mood-calendar.css */
+.sweep-blue {
+    --sweep-color: var(--blue);
+}
+
+.sweep-green {
+    --sweep-color: var(--green);
+}
+
+.sweep-red {
+    --sweep-color: var(--red);
+}
+
+.sweep-grey {
+    --sweep-color: var(--grey);
+}
+
+.sweep-dark {
+    --sweep-color: var(--dark);
+}
+
+/* Icon Grow Rotate */
+.hvr-icon-grow-rotate {
+    vertical-align: middle;
+    -webkit-transform: perspective(1px) translateZ(0);
+    transform: perspective(1px) translateZ(0);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+}
+
+.hvr-icon-grow-rotate .hvr-icon {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -webkit-transition-property: transform;
+    transition-property: transform;
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+}
+
+.hvr-icon-grow-rotate:hover .hvr-icon,
+.hvr-icon-grow-rotate:focus .hvr-icon,
+.hvr-icon-grow-rotate:active .hvr-icon {
+    -webkit-transform: scale(1.2) rotate(12deg);
+    transform: scale(1.2) rotate(12deg);
+}

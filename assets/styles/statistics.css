@@ -1,0 +1,12 @@
+/* statistiques patient et soignant (templates/panel/_statistics_charts.html.twig) */
+
+/* hauteur des charts */
+.chart-container {
+    height: 300px;
+}
+
+@media (min-width: 992px) {
+    .chart-container {
+        height: 400px;
+    }
+}

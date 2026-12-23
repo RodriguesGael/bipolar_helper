@@ -14,8 +14,10 @@
         {{ form_row(registrationForm.firstname) }}
         {{ form_row(registrationForm.email) }}
         {{ form_row(registrationForm.plainPassword) }}
-        {{ form_row(registrationForm.agreeTerms) }}
-        <button type="submit" class="btn btn-info">Confirmer l'inscription</button>
+        {{ form_row(registrationForm.agreeTerms, {
+            label: "J'accepte les <a href=\"" ~ path('legal_conditions') ~ "\" target=\"_blank\">conditions d'utilisation</a>",
+            label_html: true }) }}
+        <button type="submit" class="btn btn-primary">Confirmer l'inscription</button>
         {{ form_end(registrationForm) }}
     </div>
 {% endblock %}

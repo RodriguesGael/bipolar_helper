@@ -1,9 +1,47 @@
 {% extends 'panel/patient/panel_base.html.twig' %}
 
 {% block title %}Accueil-Panneau de gestion{% endblock %}
-{% block panelNav %}
-    <p>Pannel Nav</p>
-{% endblock %}
 {% block panelContent %}
-<p>Bienvenue dans le panneau de gestion</p>
+    <div class="container-fluid mt-4">
+        <h2 class="text-center mb-4">Bonjour {{ app.user.firstname |capitalize  }}<br> Bienvenue dans votre espace Bipolar Helper</h2>
+        {# 1 card par ligne en mobile, 2 en md, 4 en xl #}
+        <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-3">
+                <a href="{{ path('panel_patient_mood') }}" class="card h-100 shadow-sm border home-card card-blue text-decoration-none">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-calendar fa-2x text-primary"></i>
+                        <h3 class="h5 card-title">Calendrier d'humeur</h3>
+                        <p class="card-text text-secondary">Remplissez votre calendrier personnel selon votre humeur du jour</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <a href="{{ path('panel_patient_statistics') }}" class="card h-100 shadow-sm border home-card card-green text-decoration-none">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-chart-simple fs-2 text-success"></i>
+                        <h3 class="h5 card-title">Statistiques</h3>
+                        <p class="card-text text-secondary">Retrouvez vos statistiques regroupées en un seul endroit, accessibles en permanence</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <a href="{{ path('panel_patient_health') }}" class="card h-100 shadow-sm border home-card card-red text-decoration-none">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-file-medical fs-2 text-danger"></i>
+                        <h3 class="h5 card-title">Informations de santé</h3>
+                        <p class="card-text text-secondary">Besoin de noter vos traitements ou les coordonnées de vos soignants ? L'espace informations de santé est là pour vous</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <a href="{{ path('panel_patient_parameter') }}" class="card h-100 shadow-sm border home-card card-grey text-decoration-none">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-gear fs-2 text-secondary"></i>
+                        <h3 class="h5 card-title">Paramètres</h3>
+                        <p class="card-text text-secondary">Gardez le contrôle sur vos données dans l'espace paramètres</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
 {% endblock %}

@@ -1,0 +1,180 @@
+/* calendrier d'humeur du patient 
+(templates/panel/patient/mood/index.html.twig) */
+
+.calendar-today {
+    outline: 3px solid rgb(var(--dark));
+    outline-offset: -3px;
+}
+
+/* case fixe dans la grille */
+.calendar-cell {
+    flex: 0 0 calc(100% / 7);
+    aspect-ratio: 1;
+    position: relative;
+}
+
+/* mots longs coupés */
+.calendar-cell p {
+    overflow-wrap: anywhere;
+}
+
+/* card posée sur la case
+   .calendar-cell devant pour passer avant le position de .hvr-reveal */
+.calendar-cell .calendar-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    transition: max-height 0.3s ease, left 0.3s ease, right 0.3s ease, box-shadow 0.3s ease, z-index 0.3s;
+}
+
+/* card agrandie (calendar_controller.js) : 2 cases de large */
+.calendar-cell .calendar-card-expanded {
+    left: -50%;
+    right: -50%;
+    max-height: 20rem;
+    z-index: 100;
+    box-shadow: 0 .5rem 1rem rgba(var(--dark), .3);
+}
+
+/* lundi s'ouvre seulement vers la droite */
+.calendar-cell:nth-child(7n + 1) .calendar-card-expanded {
+    left: 0;
+    right: -100%;
+}
+
+/* dimanche s'ouvre seulement vers la gauche */
+.calendar-cell:nth-child(7n) .calendar-card-expanded {
+    left: -100%;
+    right: 0;
+}
+
+/* Reveal : bordure au survol des cases, couleur lue dans --sweep-color (panel.css) */
+.hvr-reveal {
+    vertical-align: middle;
+    -webkit-transform: perspective(1px) translateZ(0);
+    transform: perspective(1px) translateZ(0);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+    position: relative;
+    overflow: hidden;
+}
+
+.hvr-reveal:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-color: rgb(var(--sweep-color, var(--blue)));
+    border-style: solid;
+    border-width: 0;
+    -webkit-transition-property: border-width;
+    transition-property: border-width;
+    -webkit-transition-duration: 0.1s;
+    transition-duration: 0.1s;
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+}
+
+.hvr-reveal:hover:before,
+.hvr-reveal:focus:before,
+.hvr-reveal:active:before {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+    border-width: 4px;
+    border-radius: inherit;
+}
+
+/* champ commentaire de la modale (classe mise dans MoodType) */
+.mood-comment {
+    resize: none;
+    field-sizing: content;
+}
+
+/* fond des cases selon l'humeur */
+.mood1 {
+    background-color: #E85C50;
+}
+
+.mood2 {
+    background-color: #EC7A45;
+}
+
+.mood3 {
+    background-color: #F0983F;
+}
+
+.mood4 {
+    background-color: #F2B33C;
+}
+
+.mood5 {
+    background-color: #F0CC3A;
+}
+
+.mood6 {
+    background-color: #D4CF3A;
+}
+
+.mood7 {
+    background-color: #ADC940;
+}
+
+.mood8 {
+    background-color: #8BC34A;
+}
+
+.mood9 {
+    background-color: #5BB553;
+}
+
+.mood10 {
+    background-color: #33A05A;
+}
+
+/* couleur du chiffre dans la modale (calendar_controller.js) */
+.textMood1 {
+    color: #E85C50;
+}
+
+.textMood2 {
+    color: #EC7A45;
+}
+
+.textMood3 {
+    color: #F0983F;
+}
+
+.textMood4 {
+    color: #F2B33C;
+}
+
+.textMood5 {
+    color: #F0CC3A;
+}
+
+.textMood6 {
+    color: #D4CF3A;
+}
+
+.textMood7 {
+    color: #ADC940;
+}
+
+.textMood8 {
+    color: #8BC34A;
+}
+
+.textMood9 {
+    color: #5BB553;
+}
+
+.textMood10 {
+    color: #33A05A;
+}

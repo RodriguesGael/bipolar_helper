@@ -9,24 +9,35 @@ use Doctrine\Common\Collections\Collection;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: PatientRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 #[UniqueEntity(fields: ['email'], message: 'Il existe déjà un compte avec cette adresse mail')]
 class Patient implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    public const ROLES = ['ROLE_PATIENT', 'ROLE_USER'];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
+    #[Assert\Length(
+        max: 180,
+        maxMessage: 'Votre adresse mail ne peut pas dépasser {{ limit }} caractères',
+    )]
+    #[Assert\Email(message: "L'adresse mail n'est pas valide")]
+    #[Assert\NotBlank(message: 'Veuillez renseigner une adresse mail')]
     private ?string $email = null;
 
     /**
      * @var list<string> The user roles
      */
     #[ORM\Column]
+    #[Assert\Choice(choices: Patient::ROLES, multiple: true, multipleMessage: 'Rôle invalide, veuillez contacter un administrateur')]
     private array $roles = [];
 
     /**
@@ -36,9 +47,23 @@ class Patient implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez renseigner votre prénom')]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Votre prénom doit faire au moins {{ limit }} caractères',
+        maxMessage: 'Votre prénom ne peut pas dépasser {{ limit }} caractères',
+    )]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez renseigner votre nom')]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Votre nom doit faire au moins {{ limit }} caractères',
+        maxMessage: 'Votre nom ne peut pas dépasser {{ limit }} caractères',
+    )]
     private ?string $lastname = null;
 
     /**
@@ -52,8 +77,6 @@ class Patient implements UserInterface, PasswordAuthenticatedUserInterface
      */
     #[ORM\OneToMany(targetEntity: Mood::class, mappedBy: 'patient', orphanRemoval: true)]
     private Collection $moods;
-
-
 
     /**
      * @var Collection<int, Contact>
@@ -71,7 +94,6 @@ class Patient implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->treatments = new ArrayCollection();
         $this->moods = new ArrayCollection();
-
         $this->contacts = new ArrayCollection();
         $this->accesses = new ArrayCollection();
     }

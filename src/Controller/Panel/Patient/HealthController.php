@@ -49,6 +49,10 @@ final class HealthController extends AbstractController
                 $this->addFlash('success', 'Traitement enregistré');
             }
             return $this->redirectToRoute('panel_patient_health');
+        } else if ($treatmentForm->isSubmitted() && !$treatmentForm->isValid()) {
+            foreach ($treatmentForm->getErrors(true) as $error) {
+                $this->addFlash('danger', $error->getMessage());
+            }
         }
 
         //Contact
@@ -77,6 +81,10 @@ final class HealthController extends AbstractController
                 $this->addFlash('success', 'Contact enregistré');
             }
             return $this->redirectToRoute('panel_patient_health');
+        } else if ($contactForm->isSubmitted() && !$contactForm->isValid()) {
+            foreach ($contactForm->getErrors(true) as $error) {
+                $this->addFlash('danger', $error->getMessage());
+            }
         }
 
 

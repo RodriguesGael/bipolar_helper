@@ -18,7 +18,7 @@ export default class extends Controller {
             borderDash: (ctx) => (ctx.p0.skip || ctx.p1.skip) ? [6, 6] : undefined,
         };
 
-        //points plus gros les jours avec un commentaire
+        //points plus gros pour les jours avec un commentaire
         const dataset = event.detail.config.data.datasets[0]
         dataset.pointRadius = (ctx) => dataset.comments[ctx.dataIndex] ? 6 : 3
 

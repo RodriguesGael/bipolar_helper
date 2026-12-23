@@ -17,7 +17,6 @@ security:
         all_users:
             chain:
                 providers: ["caregiver_provider", "patient_provider"]
-        # used to reload user from session & other features (e.g. switch_user)
 
     firewalls:
         dev:
@@ -39,7 +38,6 @@ security:
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
-
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
 
@@ -48,8 +46,6 @@ security:
     access_control:
         - { path: ^/panel/patient, roles: ROLE_PATIENT }
         - { path: ^/panel/caregiver, roles: ROLE_CAREGIVER }
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
 
 when@test:
     security:

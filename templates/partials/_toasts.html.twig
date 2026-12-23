@@ -1,11 +1,5 @@
 
-{# 
-label pour les flash : 
-succes
-danger
-warning
-info
-#}
+{# label pour les flash : succes-danger-warning-info #}
 {% set titles = {success: 'Succès', danger: 'Erreur', warning: 'Attention', info: 'Information'} %}
 {% for label, messages in app.flashes %}
     <div class="toast text-bg-{{ label }} position-fixed z-3  start-50 translate-middle-x" 

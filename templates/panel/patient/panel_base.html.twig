@@ -1,49 +1,68 @@
-{# Pour gérer les liens actifs grace a l'attribut route #}
-{% set route = app.request.attributes.get('_route') %} 
-
-{% extends 'base.html.twig' %}
-{% block body %}
-    <div class="d-flex h-100">
-        {# Sidebar #}
-        <div class="d-none d-lg-flex flex-column flex-shrink-0 p-3 bg-light" style="width: 230px;">
-            <ul class="nav nav-pills flex-column mb-auto">
-                <li class="nav-item">
-                    <a
-                        href="{{ path('panel_patient_mood') }}"
-                        class="nav-link {{ route == 'panel_patient_mood' ? 'active' : 'link-dark' }}"
-                        {{ route == 'panel_patient_mood' ? 'aria-current="page"' }}
-                    >Calendrier d'humeur</a>
-                </li>
-                <li>
-                    <a
-                        href="{{ path('panel_patient_statistics') }}"
-                        class="nav-link {{ route == 'panel_patient_statistics' ? 'active' : 'link-dark' }}"
-                        {{ route == 'panel_patient_statistics' ? 'aria-current="page"' }}
-                    >Statistiques</a>
-                </li>
-                <li><a
-                        href="{{ path('panel_patient_health') }}"
-                        class="nav-link {{ route == 'panel_patient_health' ? 'active' : 'link-dark' }}"
-                        {{ route == 'panel_patient_health' ? 'aria-current="page"' }}
-                    >Informations de santé</a>
-                </li>
-                <li>
-                    <a
-                        href="{{ path('panel_patient_parameter') }}"
-                        class="nav-link {{ route == 'panel_patient_parameter' ? 'active' : 'link-dark' }}"
-                        {{ route == 'panel_patient_parameter' ? 'aria-current="page"' }}
-                    >Paramètres du profil</a>
-                </li>
-            </ul>
-        </div>
-        {# Contenue panneau #}
-        <div class="flex-grow-1 panel-content">{# flex grow pour que la nav et le pannel prennent toutes leurs places #}
-            {# nav Pannel #}
-            <nav class="navbar bg-body-tertiary">
-                {% block panelNav %}{% endblock %}
-            </nav>
-
-            {% block panelContent %} {% endblock %}
-        </div>
-    </div>
+{% extends 'panel/panel_base.html.twig' %}
+{% block mainNav %}
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_home') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_home' ? 'active bg-dark' : 'hvr-sweep-to-right sweep-dark link-dark' }}"
+            {{ route == 'panel_patient_home' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-house hvr-icon"></i> Accueil</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_mood') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_mood' ? 'active bg-primary ' : 'hvr-sweep-to-right sweep-blue link-dark' }}"
+            {{ route == 'panel_patient_mood' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-calendar hvr-icon"></i> Calendrier d'humeur</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_statistics') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_statistics' ? 'active bg-success' : 'hvr-sweep-to-right sweep-green link-dark' }}"
+            {{ route == 'panel_patient_statistics' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-chart-simple hvr-icon"></i> Statistiques</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_health') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_health' ? 'active bg-danger' : 'hvr-sweep-to-right sweep-red link-dark' }}"
+            {{ route == 'panel_patient_health' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-file-medical hvr-icon "></i> Informations de santé</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_parameter') }}"
+            class="nav-link hvr-icon-grow-rotate  {{ route == 'panel_patient_parameter' ? 'active bg-secondary' : 'hvr-sweep-to-right sweep-grey link-dark' }}"
+            {{ route == 'panel_patient_parameter' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-gear hvr-icon"></i> Paramètres du profil</a>
+    </li>
+{% endblock %}
+{% block mobileNav %}
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_mood') }}"
+            class="nav-link d-flex flex-column align-items-center px-1 py-2 small {{ route == 'panel_patient_mood' ? 'link-primary fw-semibold' : 'link-secondary' }}"
+            {{ route == 'panel_patient_mood' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-calendar fs-5"></i>Calendrier</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_statistics') }}"
+            class="nav-link d-flex flex-column align-items-center px-1 py-2 small {{ route == 'panel_patient_statistics' ? 'link-success fw-semibold' : 'link-secondary' }}"
+            {{ route == 'panel_patient_statistics' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-chart-simple fs-5"></i>Stats</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_health') }}"
+            class="nav-link d-flex flex-column align-items-center px-1 py-2 small {{ route == 'panel_patient_health' ? 'link-danger fw-semibold' : 'link-secondary' }}"
+            {{ route == 'panel_patient_health' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-file-medical fs-5"></i>Santé</a>
+    </li>
+    <li class="nav-item">
+        <a
+            href="{{ path('panel_patient_parameter') }}"
+            class="nav-link d-flex flex-column align-items-center px-1 py-2 small link-secondary {{ route == 'panel_patient_parameter' ? 'fw-semibold' }}"
+            {{ route == 'panel_patient_parameter' ? 'aria-current="page"' }}
+        ><i class="fa-solid fa-gear fs-5"></i>Paramètres</a>
+    </li>
 {% endblock %}
